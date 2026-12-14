@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const SITE_URL = "https://appjobhunter.com";
@@ -63,7 +63,7 @@ const renderFaqs = (faqs) => `<section class="tool-content faq-content">
     .join("\n  ")}
 </section>`;
 
-const renderHead = ({ title, description, pathname, schema }) => {
+const renderHead = ({ title, description, pathname, schema, styleVersion = "20261031" }) => {
   const canonical = absoluteUrl(pathname);
   return `<!doctype html>
 <html lang="en">
@@ -84,7 +84,7 @@ const renderHead = ({ title, description, pathname, schema }) => {
   <meta name="twitter:image" content="${APP_ICON}">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="/tools/tool.css?v=20261031">
+  <link rel="stylesheet" href="/tools/tool.css?v=${styleVersion}">
   ${jsonLd(schema)}
 </head>`;
 };
@@ -201,11 +201,33 @@ ${footer}
 </html>
 `;
 
+const resumeEntries = (id, title, addLabel, entryLabel, fields) => {
+  const card = (number = "") => `<fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>${entryLabel}${number ? " " + number : ""}</legend>
+          ${fields.trim()}
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset>`;
+  return `<fieldset class="resume-section" data-resume-section="${id}" data-entry-label="${entryLabel}">
+        <legend>${title}</legend>
+        <div class="resume-entry-list">${card(1)}</div>
+        <template>${card()}</template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add ${addLabel}</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
+      </fieldset>`;
+};
+
 const resumeTool = () => `${renderHead({
   title: "Free Resume Maker | Classic Resume Template | JobHunter",
   description:
     "Build and download a clean, single-column resume PDF in your browser. Free, with no account or app required.",
   pathname: "/tools/free-resume-maker/",
+  styleVersion: "20261214-multi",
   schema: toolSchema(
     "Free Resume Maker",
     "Build and download a free single-column resume PDF in your browser without an account.",
@@ -227,43 +249,44 @@ ${header}
     <form class="tool-form" id="resume-form">
       <fieldset>
         <legend>Basics</legend>
-        <label>Full name <input name="name" autocomplete="name" required></label>
-        <label>Professional title <input name="title" autocomplete="organization-title"></label>
-        <label>Email <input name="email" type="email" autocomplete="email"></label>
-        <label>Phone <input name="phone" autocomplete="tel"></label>
-        <label>Location <input name="location" autocomplete="address-level2"></label>
-        <label>LinkedIn or portfolio <input name="link" autocomplete="url"></label>
+        <label>Full name <input name="name" dir="auto" autocomplete="name" required></label>
+        <label>Professional title <input name="title" dir="auto" autocomplete="organization-title"></label>
+        <label>Email <input name="email" dir="auto" type="email" autocomplete="email"></label>
+        <label>Phone <input name="phone" dir="auto" autocomplete="tel"></label>
+        <label>Location <input name="location" dir="auto" autocomplete="address-level2"></label>
+        <label>LinkedIn or portfolio <input name="link" dir="auto" autocomplete="url"></label>
       </fieldset>
 
       <fieldset>
         <legend>Profile</legend>
-        <label>Summary <textarea name="summary" rows="4"></textarea></label>
-        <label>Skills <input name="skills" autocomplete="off"></label>
+        <label>Summary <textarea name="summary" dir="auto" rows="4"></textarea></label>
+        <label>Skills <input name="skills" dir="auto" autocomplete="off"></label>
       </fieldset>
 
-      <fieldset>
-        <legend>Experience</legend>
-        <label>Role <input name="role" autocomplete="organization-title"></label>
-        <label>Company <input name="company" autocomplete="organization"></label>
-        <label>Location <input name="jobLocation" autocomplete="address-level2"></label>
+      ${resumeEntries("experience", "Work experience", "work experience", "Job", `
+        <label>Role <input name="role" dir="auto" autocomplete="organization-title"></label>
+        <label>Company <input name="company" dir="auto" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" dir="auto" autocomplete="address-level2"></label>
         <div class="split">
-          <label>Start <input name="startDate" autocomplete="off"></label>
-          <label>End <input name="endDate" autocomplete="off"></label>
+          <label>Start <input name="startDate" dir="auto" autocomplete="off"></label>
+          <label>End <input name="endDate" dir="auto" autocomplete="off"></label>
         </div>
-        <label>Bullets <textarea name="bullets" rows="5"></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Education and project</legend>
-        <label>Degree <input name="degree" autocomplete="off"></label>
-        <label>School <input name="school" autocomplete="off"></label>
-        <label>Education dates <input name="educationDates" autocomplete="off"></label>
-        <label>Project name <input name="projectName" autocomplete="off"></label>
-        <label>Project summary <textarea name="projectSummary" rows="3"></textarea></label>
-      </fieldset>
+        <label>Achievements <textarea name="bullets" dir="auto" rows="3" placeholder="One bullet per line"></textarea></label>
+      `)}
+      ${resumeEntries("education", "Education", "education", "Education", `
+        <label>Degree <input name="degree" dir="auto" autocomplete="off"></label>
+        <label>School <input name="school" dir="auto" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" dir="auto" autocomplete="off"></label>
+      `)}
+      ${resumeEntries("projects", "Projects", "project", "Project", `
+        <label>Project name <input name="projectName" dir="auto" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" dir="auto" rows="3"></textarea></label>
+      `)}
+      <p class="resume-preview-link"><a href="#resume-review">Review and export my resume</a></p>
+      <p id="resume-entry-status" class="tool-visually-hidden" role="status"></p>
     </form>
 
-    <aside class="preview-panel">
+    <aside class="preview-panel" id="resume-review" tabindex="-1" aria-label="Review and export resume">
       <div class="preview-actions">
         <button type="button" id="download-resume-pdf" aria-describedby="resume-export-status" disabled>Download as PDF</button>
         <button type="button" id="open-resume-print" aria-describedby="resume-export-status" hidden>Open print layout</button>
@@ -277,6 +300,7 @@ ${header}
     <p class="eyebrow">Resume guide</p>
     <h2>Build a resume that works in online applications</h2>
     <p>Use your notes to add the title, employer, dates, and one or two achievements for a role. Include education, a project, or volunteering if it shows relevant experience. Leave sections you don’t need blank. Review the preview and download a PDF when you’re happy with it. The fictional example is only a preview; it never fills in your form.</p>
+    <p>Add as many jobs, education entries, or projects as you need. Use Move up and Move down to set their order in the preview and PDF.</p>
     <p>The classic template uses standard sections and a single-column reading order. That makes the document easier to scan and reduces common applicant-tracking-system problems caused by floating text boxes, decorative charts, tables, and information stored only inside images. A simple format cannot guarantee how every employer's parser behaves, so test the exported PDF in a real application and compare each imported field with the document.</p>
     <h2>Write evidence-focused experience bullets</h2>
     <p>A useful bullet explains what you did, where or for whom you did it, and what changed. Replace vague phrases such as “responsible for customer service” with accurate scope and outcomes: “Onboarded 60 customer accounts and created setup checklists that reduced repeated questions,” for example. Use numbers only when you can explain where they came from.</p>
@@ -300,7 +324,7 @@ ${header}
   </section>
 </main>
 ${footer}
-<script src="/tools/free-resume-maker/tool.js?v=20261214"></script>
+<script src="/tools/free-resume-maker/tool.js?v=20261214-multi"></script>
 </body>
 </html>
 `;
@@ -587,6 +611,48 @@ textarea { resize: vertical; }
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
+.resume-section,
+.resume-entry { min-inline-size: 0; }
+.resume-entry-list { display: grid; gap: 12px; }
+.resume-entry {
+  background: #f8fafc;
+  padding: 12px;
+}
+.resume-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.resume-section > .resume-entry-actions { margin-top: 12px; }
+.resume-entry-actions button {
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: .88rem;
+}
+.resume-entry-actions button[data-entry-action="add"] {
+  background: var(--ink);
+  color: #fff;
+}
+.resume-entry-actions button:disabled { opacity: .5; cursor: default; }
+.resume-entry-actions [hidden] { display: none; }
+.resume-entry-actions button:focus-visible,
+.resume-preview-link a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.resume-preview-link { margin: 0; font-weight: 700; }
+.tool-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .resume-workspace { grid-template-columns: minmax(0, 1fr); }
+  .resume-workspace input, .resume-workspace textarea { font-size: 16px; }
+}
 #resume-preview {
   width: 100%;
   min-height: 780px;
@@ -643,279 +709,7 @@ textarea { resize: vertical; }
 }
 `;
 
-const resumeExample = {
-  "name": "Alex Johnson",
-  "title": "Customer Success Specialist",
-  "email": "alex@example.com",
-  "phone": "(555) 010-2030",
-  "location": "Austin, TX",
-  "link": "example.com/portfolio",
-  "summary": "Customer success specialist with 4 years of experience helping SaaS customers onboard, adopt new workflows, and resolve account issues quickly.",
-  "skills": "Customer onboarding, CRM, Account management, Support operations, Documentation",
-  "role": "Customer Success Specialist",
-  "company": "Northwind Labs",
-  "jobLocation": "Remote",
-  "startDate": "2022",
-  "endDate": "Present",
-  "bullets": "Onboarded 60+ customer accounts and improved time-to-first-value with clearer setup checklists.\nBuilt support macros and documentation that reduced repeated customer questions.\nPartnered with product and sales teams to surface adoption risks and expansion opportunities.",
-  "degree": "B.A. Business Administration",
-  "school": "State University",
-  "educationDates": "2018 - 2022",
-  "projectName": "Customer Help Center Refresh",
-  "projectSummary": "Reorganized help center articles around the most common onboarding questions and support workflows."
-};
-
-const resumeJs = `const form = document.querySelector("#resume-form");
-const preview = document.querySelector("#resume-preview");
-const downloadButton = document.querySelector("#download-resume-pdf");
-const exampleButton = document.querySelector("#toggle-resume-example");
-const printButton = document.querySelector("#open-resume-print");
-const exportStatus = document.querySelector("#resume-export-status");
-const exampleFields = ${JSON.stringify(resumeExample)};
-let showingExample = false;
-
-const escapeHtml = (value) => String(value || "")
-  .replaceAll("&", "&amp;")
-  .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;")
-  .replaceAll('"', "&quot;")
-  .replaceAll("'", "&#39;");
-
-const field = (name) => new FormData(form).get(name)?.toString().trim() || "";
-const asLines = (value) => value.split(/\\n+/).map((line) => line.trim()).filter(Boolean);
-const lines = (name) => asLines(field(name));
-const previewField = (name) => showingExample ? exampleFields[name] || "" : field(name);
-
-const section = (title, body, className = "") => body.trim()
-  ? '<section class="section ' + className + '"><h2 class="section-title">' + title + '</h2>' + body + '</section>'
-  : "";
-
-const resumeDocument = () => {
-  const contact = [previewField("email"), previewField("phone"), previewField("location"), previewField("link")].filter(Boolean).map(escapeHtml).join(" | ");
-  const skills = previewField("skills").split(",").map((skill) => skill.trim()).filter(Boolean).map(escapeHtml).join(" * ");
-  const bullets = asLines(previewField("bullets")).map((bullet) => "<li>" + escapeHtml(bullet) + "</li>").join("");
-  const experienceTitle = [previewField("role"), previewField("company")].filter(Boolean).map(escapeHtml).join(" - ");
-  const experienceMeta = [previewField("jobLocation"), [previewField("startDate"), previewField("endDate")].filter(Boolean).join(" - ")].filter(Boolean).map(escapeHtml).join(" | ");
-  const educationTitle = [previewField("degree"), previewField("school")].filter(Boolean).map(escapeHtml).join(" - ");
-  const projectName = previewField("projectName");
-  const projectSummary = previewField("projectSummary");
-  const content = [
-    '<header class="header">' +
-      (previewField("name") ? '<h1 class="name">' + escapeHtml(previewField("name")) + '</h1>' : '') +
-      (previewField("title") ? '<div class="title">' + escapeHtml(previewField("title")) + '</div>' : '') +
-      (contact ? '<div class="contact">' + contact + '</div>' : '') +
-    '</header>',
-    section("Summary", previewField("summary") ? "<p>" + escapeHtml(previewField("summary")) + "</p>" : "", "summary"),
-    section("Skills", skills ? '<p class="skills">' + skills + '</p>' : "", "skills"),
-    section("Experience", experienceTitle || experienceMeta || bullets ? '<div class="entry"><div class="entry-header">' +
-      (experienceTitle ? '<div class="entry-title">' + experienceTitle + '</div>' : '') +
-      (experienceMeta ? '<div class="entry-meta">' + experienceMeta + '</div>' : '') +
-      '</div>' + (bullets ? '<ul>' + bullets + '</ul>' : '') + '</div>' : "", "experience"),
-    section("Education", educationTitle || previewField("educationDates") ? '<div class="entry"><div class="entry-header">' +
-      (educationTitle ? '<div class="entry-title">' + educationTitle + '</div>' : '') +
-      (previewField("educationDates") ? '<div class="entry-meta">' + escapeHtml(previewField("educationDates")) + '</div>' : '') +
-      '</div></div>' : "", "education"),
-    section("Projects", projectName || projectSummary ? '<div class="entry">' +
-      (projectName ? '<div class="entry-header"><div class="entry-title">' + escapeHtml(projectName) + '</div></div>' : '') +
-      (projectSummary ? '<p>' + escapeHtml(projectSummary) + '</p>' : '') +
-      '</div>' : "", "projects")
-  ].join("\\n");
-
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-    escapeHtml(previewField("name") || "Resume") +
-    '</title><style>:root{--font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--text:#111;--muted:#555;--rule:#d6d6d6;--font-scale:1}*{box-sizing:border-box}body{font-family:var(--font);color:var(--text);font-size:calc(12.5pt * var(--font-scale));line-height:1.4;margin:0;background:#fff}.page{max-width:760px;padding:28px;width:100%;margin:0 auto;overflow:hidden}.header{margin-bottom:12px}.name{font-size:calc(22pt * var(--font-scale));font-weight:700;margin:0;color:#111}.title{font-size:calc(12.5pt * var(--font-scale));color:var(--muted);margin-top:2px}.contact{font-size:calc(10.5pt * var(--font-scale));color:var(--muted);margin-top:6px}.section{margin-top:16px}.section-title{font-size:calc(11pt * var(--font-scale));text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--rule);padding-bottom:3px;margin:0 0 6px;color:#111}.entry{margin-bottom:10px}.entry-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.entry-title{font-weight:600}.entry-meta{color:var(--muted);font-size:calc(10.5pt * var(--font-scale))}ul{margin:6px 0 0 18px;padding:0}li{margin-bottom:4px}.skills{margin:0}@media print{.page{max-width:none}}</style></head><body class="classic"><div class="page">' +
-    (showingExample ? '<p><strong>Fictional example</strong></p>' : '') + content +
-    '</div></body></html>';
-};
-
-const requiresPrint = () => Array.from(new FormData(form).values())
-  .some((value) => /[^\\x09\\x0a\\x0d\\x20-\\x7e]/.test(value));
-
-const render = () => {
-  const hasName = Boolean(field("name"));
-  const usePrint = hasName && !showingExample && requiresPrint();
-  downloadButton.disabled = !hasName || showingExample || usePrint;
-  printButton.hidden = !usePrint;
-  printButton.style.display = usePrint ? "" : "none";
-  exampleButton.textContent = showingExample ? "Back to my resume" : "Show a fictional example";
-  exampleButton.setAttribute("aria-pressed", String(showingExample));
-  const message = showingExample ? "Fictional example only. Return to your resume to export."
-    : usePrint ? "Some characters need your browser’s print layout. Open it, then use Print and save as PDF if available."
-    : hasName ? "Review your preview before downloading." : "Enter your name to enable PDF export.";
-  if (exportStatus.textContent !== message) exportStatus.textContent = message;
-  preview.srcdoc = resumeDocument();
-};
-
-const pdfEscape = (value) => String(value || "")
-  .normalize("NFKD")
-  .replace(/[^\\x09\\x0a\\x0d\\x20-\\x7e]/g, "")
-  .replaceAll(String.fromCharCode(92), String.fromCharCode(92) + String.fromCharCode(92))
-  .replaceAll("(", String.fromCharCode(92) + "(")
-  .replaceAll(")", String.fromCharCode(92) + ")")
-  .replaceAll(String.fromCharCode(13), " ")
-  .replaceAll(String.fromCharCode(10), " ");
-
-const wrapText = (text, maxChars) => {
-  const words = String(text || "").split(/\\s+/).filter(Boolean);
-  const lines = [];
-  let line = "";
-  for (const word of words) {
-    if (!line) {
-      line = word;
-    } else if ((line + " " + word).length <= maxChars) {
-      line += " " + word;
-    } else {
-      lines.push(line);
-      line = word;
-    }
-  }
-  if (line) lines.push(line);
-  return lines.length ? lines : [""];
-};
-
-const createPdf = (pages) => {
-  const objects = [];
-  const addObject = (body) => {
-    objects.push(body);
-    return objects.length;
-  };
-  const catalogId = addObject("<< /Type /Catalog /Pages 2 0 R >>");
-  const pagesId = addObject("");
-  const regularFontId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  const boldFontId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-  const pageIds = [];
-
-  for (const commands of pages) {
-    const stream = commands.join("\\n");
-    const contentId = addObject("<< /Length " + stream.length + " >>\\nstream\\n" + stream + "\\nendstream");
-    const pageId = addObject("<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 " + regularFontId + " 0 R /F2 " + boldFontId + " 0 R >> >> /Contents " + contentId + " 0 R >>");
-    pageIds.push(pageId);
-  }
-
-  objects[pagesId - 1] = "<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>";
-
-  let pdf = "%PDF-1.4\\n";
-  const offsets = [0];
-  objects.forEach((object, index) => {
-    offsets.push(pdf.length);
-    pdf += index + 1 + " 0 obj\\n" + object + "\\nendobj\\n";
-  });
-
-  const xrefOffset = pdf.length;
-  pdf += "xref\\n0 " + (objects.length + 1) + "\\n0000000000 65535 f \\n";
-  offsets.slice(1).forEach((offset) => {
-    pdf += String(offset).padStart(10, "0") + " 00000 n \\n";
-  });
-  pdf += "trailer\\n<< /Size " + (objects.length + 1) + " /Root " + catalogId + " 0 R >>\\nstartxref\\n" + xrefOffset + "\\n%%EOF";
-  return pdf;
-};
-
-const downloadPdf = (filename, pdf) => {
-  const blob = new Blob([pdf], { type: "application/pdf" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-};
-
-const buildResumePdf = () => {
-  const pages = [[]];
-  let y = 742;
-  const margin = 54;
-  const maxWidth = 504;
-  const current = () => pages[pages.length - 1];
-  const newPage = () => {
-    pages.push([]);
-    y = 742;
-  };
-  const textWidth = (text, size) => String(text || "").length * size * 0.48;
-  const addLine = (text, options = {}) => {
-    const size = options.size || 11;
-    const font = options.bold ? "F2" : "F1";
-    const x = options.center ? Math.max(margin, (612 - textWidth(text, size)) / 2) : margin + (options.indent || 0);
-    if (y < 54) newPage();
-    current().push("BT /" + font + " " + size + " Tf 1 0 0 1 " + x.toFixed(1) + " " + y.toFixed(1) + " Tm (" + pdfEscape(text) + ") Tj ET");
-    y -= options.gap || Math.round(size * 1.45);
-  };
-  const addWrapped = (text, options = {}) => {
-    const size = options.size || 11;
-    const indent = options.indent || 0;
-    const maxChars = Math.max(26, Math.floor((maxWidth - indent) / (size * 0.48)));
-    wrapText(text, maxChars).forEach((line) => addLine(line, options));
-    y -= options.after || 2;
-  };
-  const addSection = (title) => {
-    y -= 7;
-    addLine(title.toUpperCase(), { size: 10, bold: true, gap: 12 });
-    current().push("0.65 w " + margin + " " + (y + 7).toFixed(1) + " m " + (612 - margin) + " " + (y + 7).toFixed(1) + " l S");
-  };
-  const name = field("name") || "Resume";
-  const contact = [field("email"), field("phone"), field("location"), field("link")].filter(Boolean).join(" | ");
-  addLine(name, { size: 22, bold: true, center: true, gap: 25 });
-  if (field("title")) addLine(field("title"), { size: 12, center: true, gap: 16 });
-  if (contact) addWrapped(contact, { size: 9.5, center: true, after: 8 });
-  if (field("summary")) {
-    addSection("Summary");
-    addWrapped(field("summary"));
-  }
-  if (field("skills")) {
-    addSection("Skills");
-    addWrapped(field("skills").split(",").map((skill) => skill.trim()).filter(Boolean).join(" * "));
-  }
-  const experienceTitle = [field("role"), field("company")].filter(Boolean).join(" - ");
-  const experienceMeta = [field("jobLocation"), [field("startDate"), field("endDate")].filter(Boolean).join(" - ")].filter(Boolean).join(" | ");
-  if (experienceTitle || experienceMeta || lines("bullets").length) {
-    addSection("Experience");
-    if (experienceTitle) addLine(experienceTitle, { bold: true, gap: 14 });
-    if (experienceMeta) addLine(experienceMeta, { size: 10, gap: 13 });
-    lines("bullets").forEach((bullet) => addWrapped("- " + bullet, { indent: 12, after: 0 }));
-  }
-  const educationTitle = [field("degree"), field("school")].filter(Boolean).join(" - ");
-  if (educationTitle || field("educationDates")) {
-    addSection("Education");
-    if (educationTitle) addLine(educationTitle, { bold: true, gap: 14 });
-    if (field("educationDates")) addLine(field("educationDates"), { size: 10, gap: 13 });
-  }
-  if (field("projectName") || field("projectSummary")) {
-    addSection("Projects");
-    if (field("projectName")) addLine(field("projectName"), { bold: true, gap: 14 });
-    if (field("projectSummary")) addWrapped(field("projectSummary"));
-  }
-  return createPdf(pages);
-};
-
-form.addEventListener("submit", (event) => event.preventDefault());
-form.addEventListener("input", () => {
-  showingExample = false;
-  render();
-});
-exampleButton.addEventListener("click", () => {
-  showingExample = !showingExample;
-  render();
-});
-downloadButton.addEventListener("click", () => {
-  if (!field("name") || showingExample || requiresPrint()) return;
-  downloadPdf("jobhunter-classic-resume.pdf", buildResumePdf());
-});
-printButton.addEventListener("click", () => {
-  if (!field("name") || showingExample || !requiresPrint()) return;
-  const url = URL.createObjectURL(new Blob([resumeDocument()], { type: "text/html;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-});
-exampleButton.disabled = false;
-render();
-`;
+const resumeJs = await readFile(new URL("./resume-tool.js", import.meta.url), "utf8");
 
 const coverJs = `const form = document.querySelector("#cover-form");
 const output = document.querySelector("#cover-output");

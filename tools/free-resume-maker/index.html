@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://appjobhunter.com/images/app-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="/tools/tool.css?v=20261031">
+  <link rel="stylesheet" href="/tools/tool.css?v=20261214-multi">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Free Resume Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://appjobhunter.com/tools/free-resume-maker/","description":"Build and download a free single-column resume PDF in your browser without an account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JobHunter","url":"https://appjobhunter.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the free resume maker upload my resume data?","acceptedAnswer":{"@type":"Answer","text":"No. This tool builds the preview and PDF in your browser and does not upload the form contents. Save a copy before closing the page if you want to keep it."}},{"@type":"Question","name":"Is the classic template ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"It uses a simple single-column structure and standard headings designed for readable exports, but you should still test the PDF in the employer's application parser."}},{"@type":"Question","name":"Can I create different resume versions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a separate PDF for each role family and use clear filenames so you can choose the right version from iPhone Safari."}}]}]}</script>
 </head>
 <body>
@@ -46,43 +46,120 @@
     <form class="tool-form" id="resume-form">
       <fieldset>
         <legend>Basics</legend>
-        <label>Full name <input name="name" autocomplete="name" required></label>
-        <label>Professional title <input name="title" autocomplete="organization-title"></label>
-        <label>Email <input name="email" type="email" autocomplete="email"></label>
-        <label>Phone <input name="phone" autocomplete="tel"></label>
-        <label>Location <input name="location" autocomplete="address-level2"></label>
-        <label>LinkedIn or portfolio <input name="link" autocomplete="url"></label>
+        <label>Full name <input name="name" dir="auto" autocomplete="name" required></label>
+        <label>Professional title <input name="title" dir="auto" autocomplete="organization-title"></label>
+        <label>Email <input name="email" dir="auto" type="email" autocomplete="email"></label>
+        <label>Phone <input name="phone" dir="auto" autocomplete="tel"></label>
+        <label>Location <input name="location" dir="auto" autocomplete="address-level2"></label>
+        <label>LinkedIn or portfolio <input name="link" dir="auto" autocomplete="url"></label>
       </fieldset>
 
       <fieldset>
         <legend>Profile</legend>
-        <label>Summary <textarea name="summary" rows="4"></textarea></label>
-        <label>Skills <input name="skills" autocomplete="off"></label>
+        <label>Summary <textarea name="summary" dir="auto" rows="4"></textarea></label>
+        <label>Skills <input name="skills" dir="auto" autocomplete="off"></label>
       </fieldset>
 
-      <fieldset>
-        <legend>Experience</legend>
-        <label>Role <input name="role" autocomplete="organization-title"></label>
-        <label>Company <input name="company" autocomplete="organization"></label>
-        <label>Location <input name="jobLocation" autocomplete="address-level2"></label>
+      <fieldset class="resume-section" data-resume-section="experience" data-entry-label="Job">
+        <legend>Work experience</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Job 1</legend>
+          <label>Role <input name="role" dir="auto" autocomplete="organization-title"></label>
+        <label>Company <input name="company" dir="auto" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" dir="auto" autocomplete="address-level2"></label>
         <div class="split">
-          <label>Start <input name="startDate" autocomplete="off"></label>
-          <label>End <input name="endDate" autocomplete="off"></label>
+          <label>Start <input name="startDate" dir="auto" autocomplete="off"></label>
+          <label>End <input name="endDate" dir="auto" autocomplete="off"></label>
         </div>
-        <label>Bullets <textarea name="bullets" rows="5"></textarea></label>
+        <label>Achievements <textarea name="bullets" dir="auto" rows="3" placeholder="One bullet per line"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Job</legend>
+          <label>Role <input name="role" dir="auto" autocomplete="organization-title"></label>
+        <label>Company <input name="company" dir="auto" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" dir="auto" autocomplete="address-level2"></label>
+        <div class="split">
+          <label>Start <input name="startDate" dir="auto" autocomplete="off"></label>
+          <label>End <input name="endDate" dir="auto" autocomplete="off"></label>
+        </div>
+        <label>Achievements <textarea name="bullets" dir="auto" rows="3" placeholder="One bullet per line"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add work experience</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
       </fieldset>
-
-      <fieldset>
-        <legend>Education and project</legend>
-        <label>Degree <input name="degree" autocomplete="off"></label>
-        <label>School <input name="school" autocomplete="off"></label>
-        <label>Education dates <input name="educationDates" autocomplete="off"></label>
-        <label>Project name <input name="projectName" autocomplete="off"></label>
-        <label>Project summary <textarea name="projectSummary" rows="3"></textarea></label>
+      <fieldset class="resume-section" data-resume-section="education" data-entry-label="Education">
+        <legend>Education</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Education 1</legend>
+          <label>Degree <input name="degree" dir="auto" autocomplete="off"></label>
+        <label>School <input name="school" dir="auto" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" dir="auto" autocomplete="off"></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Education</legend>
+          <label>Degree <input name="degree" dir="auto" autocomplete="off"></label>
+        <label>School <input name="school" dir="auto" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" dir="auto" autocomplete="off"></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add education</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
       </fieldset>
+      <fieldset class="resume-section" data-resume-section="projects" data-entry-label="Project">
+        <legend>Projects</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Project 1</legend>
+          <label>Project name <input name="projectName" dir="auto" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" dir="auto" rows="3"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Project</legend>
+          <label>Project name <input name="projectName" dir="auto" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" dir="auto" rows="3"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add project</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
+      </fieldset>
+      <p class="resume-preview-link"><a href="#resume-review">Review and export my resume</a></p>
+      <p id="resume-entry-status" class="tool-visually-hidden" role="status"></p>
     </form>
 
-    <aside class="preview-panel">
+    <aside class="preview-panel" id="resume-review" tabindex="-1" aria-label="Review and export resume">
       <div class="preview-actions">
         <button type="button" id="download-resume-pdf" aria-describedby="resume-export-status" disabled>Download as PDF</button>
         <button type="button" id="open-resume-print" aria-describedby="resume-export-status" hidden>Open print layout</button>
@@ -96,6 +173,7 @@
     <p class="eyebrow">Resume guide</p>
     <h2>Build a resume that works in online applications</h2>
     <p>Use your notes to add the title, employer, dates, and one or two achievements for a role. Include education, a project, or volunteering if it shows relevant experience. Leave sections you don’t need blank. Review the preview and download a PDF when you’re happy with it. The fictional example is only a preview; it never fills in your form.</p>
+    <p>Add as many jobs, education entries, or projects as you need. Use Move up and Move down to set their order in the preview and PDF.</p>
     <p>The classic template uses standard sections and a single-column reading order. That makes the document easier to scan and reduces common applicant-tracking-system problems caused by floating text boxes, decorative charts, tables, and information stored only inside images. A simple format cannot guarantee how every employer's parser behaves, so test the exported PDF in a real application and compare each imported field with the document.</p>
     <h2>Write evidence-focused experience bullets</h2>
     <p>A useful bullet explains what you did, where or for whom you did it, and what changed. Replace vague phrases such as “responsible for customer service” with accurate scope and outcomes: “Onboarded 60 customer accounts and created setup checklists that reduced repeated questions,” for example. Use numbers only when you can explain where they came from.</p>
@@ -133,6 +211,6 @@
     <a href="/terms/">Terms</a>
   </nav>
 </footer>
-<script src="/tools/free-resume-maker/tool.js?v=20261214"></script>
+<script src="/tools/free-resume-maker/tool.js?v=20261214-multi"></script>
 </body>
 </html>
