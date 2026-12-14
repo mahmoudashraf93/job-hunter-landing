@@ -27,7 +27,7 @@ const jsonLd = (data) =>
 const resumeFaqs = [
   {
     question: "Does the free resume maker upload my resume data?",
-    answer: "No. The form, preview, and PDF generation run in your browser. Your information leaves the page only if you later attach the exported file to an employer's application."
+    answer: "No. This tool builds the preview and PDF in your browser and does not upload the form contents. Save a copy before closing the page if you want to keep it."
   },
   {
     question: "Is the classic template ATS-friendly?",
@@ -204,11 +204,11 @@ ${footer}
 const resumeTool = () => `${renderHead({
   title: "Free Resume Maker | Classic Resume Template | JobHunter",
   description:
-    "Create a free classic resume in your browser, preview it instantly, and save the resume as a PDF.",
+    "Build and download a clean, single-column resume PDF in your browser. Free, with no account or app required.",
   pathname: "/tools/free-resume-maker/",
   schema: toolSchema(
     "Free Resume Maker",
-    "Create a free classic resume in your browser and save it as a PDF.",
+    "Build and download a free single-column resume PDF in your browser without an account.",
     "/tools/free-resume-maker/",
     resumeFaqs
   )
@@ -219,56 +219,56 @@ ${header}
   <section class="tool-hero">
     <p class="eyebrow">Free resume maker</p>
     <h1>Build a clean classic resume</h1>
-    <p>This browser tool uses JobHunter's free classic resume structure. The iPhone app includes more templates and guided resume tools.</p>
-    <a class="inline-cta" href="${APP_STORE_URL}">Download the app for more templates</a>
+    <p>Turn your notes or resume worksheet into a single-column PDF. No account, payment, or app download required. The form starts blank.</p>
+    <button type="button" id="toggle-resume-example" aria-controls="resume-preview" disabled>Show a fictional example</button>
   </section>
 
   <section class="workspace resume-workspace">
     <form class="tool-form" id="resume-form">
       <fieldset>
         <legend>Basics</legend>
-        <label>Full name <input name="name" autocomplete="name" value="Alex Johnson"></label>
-        <label>Professional title <input name="title" autocomplete="organization-title" value="Customer Success Specialist"></label>
-        <label>Email <input name="email" type="email" autocomplete="email" value="alex@example.com"></label>
-        <label>Phone <input name="phone" autocomplete="tel" value="(555) 010-2030"></label>
-        <label>Location <input name="location" autocomplete="address-level2" value="Austin, TX"></label>
-        <label>LinkedIn or portfolio <input name="link" autocomplete="url" value="linkedin.com/in/alexjohnson"></label>
+        <label>Full name <input name="name" autocomplete="name" required></label>
+        <label>Professional title <input name="title" autocomplete="organization-title"></label>
+        <label>Email <input name="email" type="email" autocomplete="email"></label>
+        <label>Phone <input name="phone" autocomplete="tel"></label>
+        <label>Location <input name="location" autocomplete="address-level2"></label>
+        <label>LinkedIn or portfolio <input name="link" autocomplete="url"></label>
       </fieldset>
 
       <fieldset>
         <legend>Profile</legend>
-        <label>Summary <textarea name="summary" rows="4">Customer success specialist with 4 years of experience helping SaaS customers onboard, adopt new workflows, and resolve account issues quickly.</textarea></label>
-        <label>Skills <input name="skills" autocomplete="off" value="Customer onboarding, CRM, Account management, Support operations, Documentation"></label>
+        <label>Summary <textarea name="summary" rows="4"></textarea></label>
+        <label>Skills <input name="skills" autocomplete="off"></label>
       </fieldset>
 
       <fieldset>
         <legend>Experience</legend>
-        <label>Role <input name="role" autocomplete="organization-title" value="Customer Success Specialist"></label>
-        <label>Company <input name="company" autocomplete="organization" value="Northwind Labs"></label>
-        <label>Location <input name="jobLocation" autocomplete="address-level2" value="Remote"></label>
+        <label>Role <input name="role" autocomplete="organization-title"></label>
+        <label>Company <input name="company" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" autocomplete="address-level2"></label>
         <div class="split">
-          <label>Start <input name="startDate" autocomplete="off" value="2022"></label>
-          <label>End <input name="endDate" autocomplete="off" value="Present"></label>
+          <label>Start <input name="startDate" autocomplete="off"></label>
+          <label>End <input name="endDate" autocomplete="off"></label>
         </div>
-        <label>Bullets <textarea name="bullets" rows="5">Onboarded 60+ customer accounts and improved time-to-first-value with clearer setup checklists.
-Built support macros and documentation that reduced repeated customer questions.
-Partnered with product and sales teams to surface adoption risks and expansion opportunities.</textarea></label>
+        <label>Bullets <textarea name="bullets" rows="5"></textarea></label>
       </fieldset>
 
       <fieldset>
         <legend>Education and project</legend>
-        <label>Degree <input name="degree" autocomplete="off" value="B.A. Business Administration"></label>
-        <label>School <input name="school" autocomplete="off" value="State University"></label>
-        <label>Education dates <input name="educationDates" autocomplete="off" value="2018 - 2022"></label>
-        <label>Project name <input name="projectName" autocomplete="off" value="Customer Help Center Refresh"></label>
-        <label>Project summary <textarea name="projectSummary" rows="3">Reorganized help center articles around the most common onboarding questions and support workflows.</textarea></label>
+        <label>Degree <input name="degree" autocomplete="off"></label>
+        <label>School <input name="school" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" autocomplete="off"></label>
+        <label>Project name <input name="projectName" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" rows="3"></textarea></label>
       </fieldset>
     </form>
 
     <aside class="preview-panel">
       <div class="preview-actions">
-        <button type="button" id="download-resume-pdf">Download as PDF</button>
+        <button type="button" id="download-resume-pdf" aria-describedby="resume-export-status" disabled>Download as PDF</button>
+        <button type="button" id="open-resume-print" aria-describedby="resume-export-status" hidden>Open print layout</button>
       </div>
+      <p id="resume-export-status" role="status">Enter your name to enable PDF export.</p>
       <iframe id="resume-preview" title="Resume preview"></iframe>
     </aside>
   </section>
@@ -276,7 +276,7 @@ Partnered with product and sales teams to surface adoption risks and expansion o
   <section class="tool-content">
     <p class="eyebrow">Resume guide</p>
     <h2>Build a resume that works in online applications</h2>
-    <p>Begin with accurate source information. Use your real name, current contact details, consistent employment dates, and official education information. The example values in the form demonstrate the layout; replace every example before exporting. Keep a private master resume with all verified experience, then create shorter role-family versions from that source.</p>
+    <p>Use your notes to add the title, employer, dates, and one or two achievements for a role. Include education, a project, or volunteering if it shows relevant experience. Leave sections you don’t need blank. Review the preview and download a PDF when you’re happy with it. The fictional example is only a preview; it never fills in your form.</p>
     <p>The classic template uses standard sections and a single-column reading order. That makes the document easier to scan and reduces common applicant-tracking-system problems caused by floating text boxes, decorative charts, tables, and information stored only inside images. A simple format cannot guarantee how every employer's parser behaves, so test the exported PDF in a real application and compare each imported field with the document.</p>
     <h2>Write evidence-focused experience bullets</h2>
     <p>A useful bullet explains what you did, where or for whom you did it, and what changed. Replace vague phrases such as “responsible for customer service” with accurate scope and outcomes: “Onboarded 60 customer accounts and created setup checklists that reduced repeated questions,” for example. Use numbers only when you can explain where they came from.</p>
@@ -300,7 +300,7 @@ Partnered with product and sales teams to surface adoption risks and expansion o
   </section>
 </main>
 ${footer}
-<script src="/tools/free-resume-maker/tool.js"></script>
+<script src="/tools/free-resume-maker/tool.js?v=20261214"></script>
 </body>
 </html>
 `;
@@ -643,10 +643,36 @@ textarea { resize: vertical; }
 }
 `;
 
+const resumeExample = {
+  "name": "Alex Johnson",
+  "title": "Customer Success Specialist",
+  "email": "alex@example.com",
+  "phone": "(555) 010-2030",
+  "location": "Austin, TX",
+  "link": "example.com/portfolio",
+  "summary": "Customer success specialist with 4 years of experience helping SaaS customers onboard, adopt new workflows, and resolve account issues quickly.",
+  "skills": "Customer onboarding, CRM, Account management, Support operations, Documentation",
+  "role": "Customer Success Specialist",
+  "company": "Northwind Labs",
+  "jobLocation": "Remote",
+  "startDate": "2022",
+  "endDate": "Present",
+  "bullets": "Onboarded 60+ customer accounts and improved time-to-first-value with clearer setup checklists.\nBuilt support macros and documentation that reduced repeated customer questions.\nPartnered with product and sales teams to surface adoption risks and expansion opportunities.",
+  "degree": "B.A. Business Administration",
+  "school": "State University",
+  "educationDates": "2018 - 2022",
+  "projectName": "Customer Help Center Refresh",
+  "projectSummary": "Reorganized help center articles around the most common onboarding questions and support workflows."
+};
+
 const resumeJs = `const form = document.querySelector("#resume-form");
 const preview = document.querySelector("#resume-preview");
 const downloadButton = document.querySelector("#download-resume-pdf");
-let currentHtml = "";
+const exampleButton = document.querySelector("#toggle-resume-example");
+const printButton = document.querySelector("#open-resume-print");
+const exportStatus = document.querySelector("#resume-export-status");
+const exampleFields = ${JSON.stringify(resumeExample)};
+let showingExample = false;
 
 const escapeHtml = (value) => String(value || "")
   .replaceAll("&", "&amp;")
@@ -656,36 +682,38 @@ const escapeHtml = (value) => String(value || "")
   .replaceAll("'", "&#39;");
 
 const field = (name) => new FormData(form).get(name)?.toString().trim() || "";
-const lines = (name) => field(name).split(/\\n+/).map((line) => line.trim()).filter(Boolean);
+const asLines = (value) => value.split(/\\n+/).map((line) => line.trim()).filter(Boolean);
+const lines = (name) => asLines(field(name));
+const previewField = (name) => showingExample ? exampleFields[name] || "" : field(name);
 
 const section = (title, body, className = "") => body.trim()
   ? '<section class="section ' + className + '"><h2 class="section-title">' + title + '</h2>' + body + '</section>'
   : "";
 
 const resumeDocument = () => {
-  const contact = [field("email"), field("phone"), field("location"), field("link")].filter(Boolean).map(escapeHtml).join(" | ");
-  const skills = field("skills").split(",").map((skill) => skill.trim()).filter(Boolean).map(escapeHtml).join(" * ");
-  const bullets = lines("bullets").map((bullet) => "<li>" + escapeHtml(bullet) + "</li>").join("");
-  const experienceTitle = [field("role"), field("company")].filter(Boolean).map(escapeHtml).join(" - ");
-  const experienceMeta = [field("jobLocation"), [field("startDate"), field("endDate")].filter(Boolean).join(" - ")].filter(Boolean).map(escapeHtml).join(" | ");
-  const educationTitle = [field("degree"), field("school")].filter(Boolean).map(escapeHtml).join(" - ");
-  const projectName = field("projectName");
-  const projectSummary = field("projectSummary");
+  const contact = [previewField("email"), previewField("phone"), previewField("location"), previewField("link")].filter(Boolean).map(escapeHtml).join(" | ");
+  const skills = previewField("skills").split(",").map((skill) => skill.trim()).filter(Boolean).map(escapeHtml).join(" * ");
+  const bullets = asLines(previewField("bullets")).map((bullet) => "<li>" + escapeHtml(bullet) + "</li>").join("");
+  const experienceTitle = [previewField("role"), previewField("company")].filter(Boolean).map(escapeHtml).join(" - ");
+  const experienceMeta = [previewField("jobLocation"), [previewField("startDate"), previewField("endDate")].filter(Boolean).join(" - ")].filter(Boolean).map(escapeHtml).join(" | ");
+  const educationTitle = [previewField("degree"), previewField("school")].filter(Boolean).map(escapeHtml).join(" - ");
+  const projectName = previewField("projectName");
+  const projectSummary = previewField("projectSummary");
   const content = [
     '<header class="header">' +
-      (field("name") ? '<h1 class="name">' + escapeHtml(field("name")) + '</h1>' : '') +
-      (field("title") ? '<div class="title">' + escapeHtml(field("title")) + '</div>' : '') +
+      (previewField("name") ? '<h1 class="name">' + escapeHtml(previewField("name")) + '</h1>' : '') +
+      (previewField("title") ? '<div class="title">' + escapeHtml(previewField("title")) + '</div>' : '') +
       (contact ? '<div class="contact">' + contact + '</div>' : '') +
     '</header>',
-    section("Summary", field("summary") ? "<p>" + escapeHtml(field("summary")) + "</p>" : "", "summary"),
+    section("Summary", previewField("summary") ? "<p>" + escapeHtml(previewField("summary")) + "</p>" : "", "summary"),
     section("Skills", skills ? '<p class="skills">' + skills + '</p>' : "", "skills"),
     section("Experience", experienceTitle || experienceMeta || bullets ? '<div class="entry"><div class="entry-header">' +
       (experienceTitle ? '<div class="entry-title">' + experienceTitle + '</div>' : '') +
       (experienceMeta ? '<div class="entry-meta">' + experienceMeta + '</div>' : '') +
       '</div>' + (bullets ? '<ul>' + bullets + '</ul>' : '') + '</div>' : "", "experience"),
-    section("Education", educationTitle || field("educationDates") ? '<div class="entry"><div class="entry-header">' +
+    section("Education", educationTitle || previewField("educationDates") ? '<div class="entry"><div class="entry-header">' +
       (educationTitle ? '<div class="entry-title">' + educationTitle + '</div>' : '') +
-      (field("educationDates") ? '<div class="entry-meta">' + escapeHtml(field("educationDates")) + '</div>' : '') +
+      (previewField("educationDates") ? '<div class="entry-meta">' + escapeHtml(previewField("educationDates")) + '</div>' : '') +
       '</div></div>' : "", "education"),
     section("Projects", projectName || projectSummary ? '<div class="entry">' +
       (projectName ? '<div class="entry-header"><div class="entry-title">' + escapeHtml(projectName) + '</div></div>' : '') +
@@ -694,15 +722,28 @@ const resumeDocument = () => {
   ].join("\\n");
 
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-    escapeHtml(field("name") || "Resume") +
+    escapeHtml(previewField("name") || "Resume") +
     '</title><style>:root{--font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--text:#111;--muted:#555;--rule:#d6d6d6;--font-scale:1}*{box-sizing:border-box}body{font-family:var(--font);color:var(--text);font-size:calc(12.5pt * var(--font-scale));line-height:1.4;margin:0;background:#fff}.page{max-width:760px;padding:28px;width:100%;margin:0 auto;overflow:hidden}.header{margin-bottom:12px}.name{font-size:calc(22pt * var(--font-scale));font-weight:700;margin:0;color:#111}.title{font-size:calc(12.5pt * var(--font-scale));color:var(--muted);margin-top:2px}.contact{font-size:calc(10.5pt * var(--font-scale));color:var(--muted);margin-top:6px}.section{margin-top:16px}.section-title{font-size:calc(11pt * var(--font-scale));text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--rule);padding-bottom:3px;margin:0 0 6px;color:#111}.entry{margin-bottom:10px}.entry-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.entry-title{font-weight:600}.entry-meta{color:var(--muted);font-size:calc(10.5pt * var(--font-scale))}ul{margin:6px 0 0 18px;padding:0}li{margin-bottom:4px}.skills{margin:0}@media print{.page{max-width:none}}</style></head><body class="classic"><div class="page">' +
-    content +
+    (showingExample ? '<p><strong>Fictional example</strong></p>' : '') + content +
     '</div></body></html>';
 };
 
+const requiresPrint = () => Array.from(new FormData(form).values())
+  .some((value) => /[^\\x09\\x0a\\x0d\\x20-\\x7e]/.test(value));
+
 const render = () => {
-  currentHtml = resumeDocument();
-  preview.srcdoc = currentHtml;
+  const hasName = Boolean(field("name"));
+  const usePrint = hasName && !showingExample && requiresPrint();
+  downloadButton.disabled = !hasName || showingExample || usePrint;
+  printButton.hidden = !usePrint;
+  printButton.style.display = usePrint ? "" : "none";
+  exampleButton.textContent = showingExample ? "Back to my resume" : "Show a fictional example";
+  exampleButton.setAttribute("aria-pressed", String(showingExample));
+  const message = showingExample ? "Fictional example only. Return to your resume to export."
+    : usePrint ? "Some characters need your browser’s print layout. Open it, then use Print and save as PDF if available."
+    : hasName ? "Review your preview before downloading." : "Enter your name to enable PDF export.";
+  if (exportStatus.textContent !== message) exportStatus.textContent = message;
+  preview.srcdoc = resumeDocument();
 };
 
 const pdfEscape = (value) => String(value || "")
@@ -775,8 +816,10 @@ const downloadPdf = (filename, pdf) => {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
+  document.body.append(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 };
 
 const buildResumePdf = () => {
@@ -845,8 +888,32 @@ const buildResumePdf = () => {
   return createPdf(pages);
 };
 
-form.addEventListener("input", render);
-downloadButton.addEventListener("click", () => downloadPdf("jobhunter-classic-resume.pdf", buildResumePdf()));
+form.addEventListener("submit", (event) => event.preventDefault());
+form.addEventListener("input", () => {
+  showingExample = false;
+  render();
+});
+exampleButton.addEventListener("click", () => {
+  showingExample = !showingExample;
+  render();
+});
+downloadButton.addEventListener("click", () => {
+  if (!field("name") || showingExample || requiresPrint()) return;
+  downloadPdf("jobhunter-classic-resume.pdf", buildResumePdf());
+});
+printButton.addEventListener("click", () => {
+  if (!field("name") || showingExample || !requiresPrint()) return;
+  const url = URL.createObjectURL(new Blob([resumeDocument()], { type: "text/html;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+exampleButton.disabled = false;
 render();
 `;
 

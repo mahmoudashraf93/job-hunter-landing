@@ -1,7 +1,11 @@
 const form = document.querySelector("#resume-form");
 const preview = document.querySelector("#resume-preview");
 const downloadButton = document.querySelector("#download-resume-pdf");
-let currentHtml = "";
+const exampleButton = document.querySelector("#toggle-resume-example");
+const printButton = document.querySelector("#open-resume-print");
+const exportStatus = document.querySelector("#resume-export-status");
+const exampleFields = {"name":"Alex Johnson","title":"Customer Success Specialist","email":"alex@example.com","phone":"(555) 010-2030","location":"Austin, TX","link":"example.com/portfolio","summary":"Customer success specialist with 4 years of experience helping SaaS customers onboard, adopt new workflows, and resolve account issues quickly.","skills":"Customer onboarding, CRM, Account management, Support operations, Documentation","role":"Customer Success Specialist","company":"Northwind Labs","jobLocation":"Remote","startDate":"2022","endDate":"Present","bullets":"Onboarded 60+ customer accounts and improved time-to-first-value with clearer setup checklists.\nBuilt support macros and documentation that reduced repeated customer questions.\nPartnered with product and sales teams to surface adoption risks and expansion opportunities.","degree":"B.A. Business Administration","school":"State University","educationDates":"2018 - 2022","projectName":"Customer Help Center Refresh","projectSummary":"Reorganized help center articles around the most common onboarding questions and support workflows."};
+let showingExample = false;
 
 const escapeHtml = (value) => String(value || "")
   .replaceAll("&", "&amp;")
@@ -11,36 +15,38 @@ const escapeHtml = (value) => String(value || "")
   .replaceAll("'", "&#39;");
 
 const field = (name) => new FormData(form).get(name)?.toString().trim() || "";
-const lines = (name) => field(name).split(/\n+/).map((line) => line.trim()).filter(Boolean);
+const asLines = (value) => value.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+const lines = (name) => asLines(field(name));
+const previewField = (name) => showingExample ? exampleFields[name] || "" : field(name);
 
 const section = (title, body, className = "") => body.trim()
   ? '<section class="section ' + className + '"><h2 class="section-title">' + title + '</h2>' + body + '</section>'
   : "";
 
 const resumeDocument = () => {
-  const contact = [field("email"), field("phone"), field("location"), field("link")].filter(Boolean).map(escapeHtml).join(" | ");
-  const skills = field("skills").split(",").map((skill) => skill.trim()).filter(Boolean).map(escapeHtml).join(" * ");
-  const bullets = lines("bullets").map((bullet) => "<li>" + escapeHtml(bullet) + "</li>").join("");
-  const experienceTitle = [field("role"), field("company")].filter(Boolean).map(escapeHtml).join(" - ");
-  const experienceMeta = [field("jobLocation"), [field("startDate"), field("endDate")].filter(Boolean).join(" - ")].filter(Boolean).map(escapeHtml).join(" | ");
-  const educationTitle = [field("degree"), field("school")].filter(Boolean).map(escapeHtml).join(" - ");
-  const projectName = field("projectName");
-  const projectSummary = field("projectSummary");
+  const contact = [previewField("email"), previewField("phone"), previewField("location"), previewField("link")].filter(Boolean).map(escapeHtml).join(" | ");
+  const skills = previewField("skills").split(",").map((skill) => skill.trim()).filter(Boolean).map(escapeHtml).join(" * ");
+  const bullets = asLines(previewField("bullets")).map((bullet) => "<li>" + escapeHtml(bullet) + "</li>").join("");
+  const experienceTitle = [previewField("role"), previewField("company")].filter(Boolean).map(escapeHtml).join(" - ");
+  const experienceMeta = [previewField("jobLocation"), [previewField("startDate"), previewField("endDate")].filter(Boolean).join(" - ")].filter(Boolean).map(escapeHtml).join(" | ");
+  const educationTitle = [previewField("degree"), previewField("school")].filter(Boolean).map(escapeHtml).join(" - ");
+  const projectName = previewField("projectName");
+  const projectSummary = previewField("projectSummary");
   const content = [
     '<header class="header">' +
-      (field("name") ? '<h1 class="name">' + escapeHtml(field("name")) + '</h1>' : '') +
-      (field("title") ? '<div class="title">' + escapeHtml(field("title")) + '</div>' : '') +
+      (previewField("name") ? '<h1 class="name">' + escapeHtml(previewField("name")) + '</h1>' : '') +
+      (previewField("title") ? '<div class="title">' + escapeHtml(previewField("title")) + '</div>' : '') +
       (contact ? '<div class="contact">' + contact + '</div>' : '') +
     '</header>',
-    section("Summary", field("summary") ? "<p>" + escapeHtml(field("summary")) + "</p>" : "", "summary"),
+    section("Summary", previewField("summary") ? "<p>" + escapeHtml(previewField("summary")) + "</p>" : "", "summary"),
     section("Skills", skills ? '<p class="skills">' + skills + '</p>' : "", "skills"),
     section("Experience", experienceTitle || experienceMeta || bullets ? '<div class="entry"><div class="entry-header">' +
       (experienceTitle ? '<div class="entry-title">' + experienceTitle + '</div>' : '') +
       (experienceMeta ? '<div class="entry-meta">' + experienceMeta + '</div>' : '') +
       '</div>' + (bullets ? '<ul>' + bullets + '</ul>' : '') + '</div>' : "", "experience"),
-    section("Education", educationTitle || field("educationDates") ? '<div class="entry"><div class="entry-header">' +
+    section("Education", educationTitle || previewField("educationDates") ? '<div class="entry"><div class="entry-header">' +
       (educationTitle ? '<div class="entry-title">' + educationTitle + '</div>' : '') +
-      (field("educationDates") ? '<div class="entry-meta">' + escapeHtml(field("educationDates")) + '</div>' : '') +
+      (previewField("educationDates") ? '<div class="entry-meta">' + escapeHtml(previewField("educationDates")) + '</div>' : '') +
       '</div></div>' : "", "education"),
     section("Projects", projectName || projectSummary ? '<div class="entry">' +
       (projectName ? '<div class="entry-header"><div class="entry-title">' + escapeHtml(projectName) + '</div></div>' : '') +
@@ -49,15 +55,28 @@ const resumeDocument = () => {
   ].join("\n");
 
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-    escapeHtml(field("name") || "Resume") +
+    escapeHtml(previewField("name") || "Resume") +
     '</title><style>:root{--font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--text:#111;--muted:#555;--rule:#d6d6d6;--font-scale:1}*{box-sizing:border-box}body{font-family:var(--font);color:var(--text);font-size:calc(12.5pt * var(--font-scale));line-height:1.4;margin:0;background:#fff}.page{max-width:760px;padding:28px;width:100%;margin:0 auto;overflow:hidden}.header{margin-bottom:12px}.name{font-size:calc(22pt * var(--font-scale));font-weight:700;margin:0;color:#111}.title{font-size:calc(12.5pt * var(--font-scale));color:var(--muted);margin-top:2px}.contact{font-size:calc(10.5pt * var(--font-scale));color:var(--muted);margin-top:6px}.section{margin-top:16px}.section-title{font-size:calc(11pt * var(--font-scale));text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--rule);padding-bottom:3px;margin:0 0 6px;color:#111}.entry{margin-bottom:10px}.entry-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.entry-title{font-weight:600}.entry-meta{color:var(--muted);font-size:calc(10.5pt * var(--font-scale))}ul{margin:6px 0 0 18px;padding:0}li{margin-bottom:4px}.skills{margin:0}@media print{.page{max-width:none}}</style></head><body class="classic"><div class="page">' +
-    content +
+    (showingExample ? '<p><strong>Fictional example</strong></p>' : '') + content +
     '</div></body></html>';
 };
 
+const requiresPrint = () => Array.from(new FormData(form).values())
+  .some((value) => /[^\x09\x0a\x0d\x20-\x7e]/.test(value));
+
 const render = () => {
-  currentHtml = resumeDocument();
-  preview.srcdoc = currentHtml;
+  const hasName = Boolean(field("name"));
+  const usePrint = hasName && !showingExample && requiresPrint();
+  downloadButton.disabled = !hasName || showingExample || usePrint;
+  printButton.hidden = !usePrint;
+  printButton.style.display = usePrint ? "" : "none";
+  exampleButton.textContent = showingExample ? "Back to my resume" : "Show a fictional example";
+  exampleButton.setAttribute("aria-pressed", String(showingExample));
+  const message = showingExample ? "Fictional example only. Return to your resume to export."
+    : usePrint ? "Some characters need your browser’s print layout. Open it, then use Print and save as PDF if available."
+    : hasName ? "Review your preview before downloading." : "Enter your name to enable PDF export.";
+  if (exportStatus.textContent !== message) exportStatus.textContent = message;
+  preview.srcdoc = resumeDocument();
 };
 
 const pdfEscape = (value) => String(value || "")
@@ -130,8 +149,10 @@ const downloadPdf = (filename, pdf) => {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
+  document.body.append(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 };
 
 const buildResumePdf = () => {
@@ -200,6 +221,30 @@ const buildResumePdf = () => {
   return createPdf(pages);
 };
 
-form.addEventListener("input", render);
-downloadButton.addEventListener("click", () => downloadPdf("jobhunter-classic-resume.pdf", buildResumePdf()));
+form.addEventListener("submit", (event) => event.preventDefault());
+form.addEventListener("input", () => {
+  showingExample = false;
+  render();
+});
+exampleButton.addEventListener("click", () => {
+  showingExample = !showingExample;
+  render();
+});
+downloadButton.addEventListener("click", () => {
+  if (!field("name") || showingExample || requiresPrint()) return;
+  downloadPdf("jobhunter-classic-resume.pdf", buildResumePdf());
+});
+printButton.addEventListener("click", () => {
+  if (!field("name") || showingExample || !requiresPrint()) return;
+  const url = URL.createObjectURL(new Blob([resumeDocument()], { type: "text/html;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+exampleButton.disabled = false;
 render();
