@@ -5,3 +5,14 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 @media(max-width:350px){.header{height:auto;min-height:100px;flex-wrap:wrap;justify-content:center;padding-block:12px}.header nav{width:100%;justify-content:center}.hero{padding-top:30px}.hero h1{font-size:2.2rem}.hero-button,.final-cta .button{font-size:12px;padding-inline:14px;white-space:nowrap}}
+
+.practice-link{display:block;width:fit-content;margin:16px auto 0;font-size:15px}
+.practice-link,.autofill-test a{color:#006a7d;font-weight:650;text-underline-offset:4px}
+.autofill-test{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,6vw,85px);padding-block:24px 80px;line-height:1.55}
+.autofill-test h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.05em;margin:0}
+.autofill-test p:not(.eyebrow){color:var(--muted)}
+.autofill-test form{border:1px solid var(--line);padding:clamp(18px,3vw,36px);border-radius:16px;background:#f6fafb;font-size:14px}
+.autofill-test label{display:block;font-weight:650;margin-bottom:14px}
+.autofill-test input{display:block;width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:10px 12px;margin-top:5px;border:1px solid #99abb6;border-radius:7px}
+.autofill-test button{cursor:pointer}
+@media(max-width:760px){.autofill-test{grid-template-columns:1fr;padding-block:10px 60px}}

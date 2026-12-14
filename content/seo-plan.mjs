@@ -1,6 +1,6 @@
 // Canonical guide content. Legacy topic sources preserve redirect history only.
 export const SITE_MODIFIED = "2026-08-12";
-export const PAGE_MODIFIED = { "/": "2026-10-29" };
+export const PAGE_MODIFIED = { "/": "2026-12-14", "/tools/": "2026-12-14" };
 
 export const guidePlans = [
   {
@@ -11,7 +11,7 @@ export const guidePlans = [
     "description": "Set up Safari contact AutoFill on iPhone, separate supported contact fields from job-specific answers, and fix missing or incorrect suggestions.",
     "intro": "Start with Safari’s built-in contact AutoFill for supported name, email, phone and address fields. Check the result against your own details, then complete work history, written answers and document uploads separately. Filling fields does not submit the application.",
     "datePublished": "2026-05-28",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-14",
     "redirectFrom": [
       "save-reusable-job-application-answers",
       "fill-long-job-application-forms-faster",
@@ -49,6 +49,12 @@ export const guidePlans = [
       },
       {
         "heading": "Use AutoFill on the employer’s application",
+        "links": [
+          {
+            "label": "Try a contact AutoFill practice form without submitting an application",
+            "href": "/#autofill-test"
+          }
+        ],
         "paragraphs": [
           "Open the application itself in Safari. A job description alone may have no fields to fill. On a form that supports contact AutoFill, tap an empty contact field and use AutoFill Contact above the keyboard when it appears. Choose the intended contact, then inspect the values in the form.",
           "Check the selected email and phone number especially carefully if your card contains several. A site may split names or addresses differently from your card. Correct misplaced or missing values before moving on. If Safari offers no suitable suggestion, enter the value yourself; repeatedly tapping a field does not establish that the site supports AutoFill."
@@ -191,6 +197,7 @@ export const guidePlans = [
     ],
     "summary": "Enable contact AutoFill, choose your own contact card, and review every filled field. Your resume, work history and employer-specific answers need separate attention.",
     "screenshot": null,
+    "productNote": "Safari fills contact details from your card. Attaching a resume is a separate step. On supported job sites, JobHunter’s Safari extension can fill fields from your saved profile and attach your resume. Check the filename and complete any unanswered questions before submitting. The steps above work without it.",
     "eyebrow": "iPhone · Safari · Contact AutoFill",
     "editorialNote": "Prepared with AI-assisted drafting and editorial review. Linked technical and career guidance was checked on October 29, 2026. Fictional examples are identified in the text."
   },
@@ -755,7 +762,7 @@ export const guidePlans = [
     "description": "Check your resume’s file format, reading order, dates and relevant skills, then review imported fields. Includes a fictional parsing-review example.",
     "intro": "Follow the employer’s file instructions, use a readable text-based resume, and compare imported fields with the original after upload. This checklist helps you check formatting and accuracy; no template or keyword score guarantees an interview.",
     "datePublished": "2026-05-28",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-14",
     "redirectFrom": [
       "best-resume-format-job-application-forms",
       "pdf-resume-vs-online-form-fields",
@@ -871,8 +878,16 @@ export const guidePlans = [
       },
       {
         "heading": "Final resume and application checklist",
+        "links": [
+          {
+            "label": "Set up Safari contact AutoFill for job applications",
+            "href": "/guides/autofill-job-applications-iphone/"
+          }
+        ],
         "paragraphs": [
-          "Once the document is readable, make the relevant evidence easy to find. MIT’s resume guidance explains how specific actions and context can show a skill more clearly than a generic label."
+          "Once the document is readable, make the relevant evidence easy to find. MIT’s resume guidance explains how specific actions and context can show a skill more clearly than a generic label.",
+          "On iPhone, compare the email on the resume with the one in the form after both upload and AutoFill. A correct resume can sit beside an old address from your contact card. If you edit the card, check the form again before you submit.",
+          "For example, if Alex’s PDF lists a personal address and Safari fills a former work address, Alex should correct the form and check the contact card. Reformatting the PDF would leave the old suggestion in place."
         ],
         "checklist": [
           "The file meets this application’s stated type and size requirements.",
@@ -1191,12 +1206,12 @@ export const guidePlans = [
   {
     "slug": "ai-cover-letter-generator-review-checklist",
     "cluster": "cover-letter",
-    "title": "Draft a Cover Letter: Example + AI Review Checklist",
-    "h1": "How to Draft and Review a Cover Letter",
-    "description": "Write a cover-letter draft from your own evidence, compare a complete fictional example, and use a practical checklist to review AI-assisted wording.",
+    "title": "Cover Letter Draft Examples and Character Counter",
+    "h1": "How to draft a cover letter that fits the application",
+    "description": "Compare a full cover letter with examples for 250- and 500-character limits. Count words and characters in your own draft, then check the details before you apply.",
     "intro": "Name the role, choose one relevant example from your experience, and explain how it connects to the work. Draft the letter in your own words, then check the facts, employer details and format. AI assistance is optional and must follow the employer’s instructions.",
     "datePublished": "2026-05-28",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-14",
     "redirectFrom": [
       "write-cover-letter-fast",
       "entry-level-internship-cover-letter",
@@ -1249,11 +1264,21 @@ export const guidePlans = [
         ]
       },
       {
-        "heading": "A shorter version for an application text box",
+        "heading": "Cover letter character counter",
+        "practice": "draft-counter",
+        "examples": [
+          {
+            "limit": 250,
+            "text": "When customers kept asking the same question, I updated our help article to answer it. At ClearDesk, I’d use what I learn in the support queue to make customer guidance clearer."
+          },
+          {
+            "limit": 500,
+            "text": "I’m applying for the Customer Support Specialist role at ClearDesk because it combines answering customers with improving help articles. In my support work, I answered booking and refund questions by email. When one question kept coming up, I revised a help article to address it. I also helped two new colleagues learn the queue. I’d like to bring that same habit of turning recurring questions into clearer guidance to ClearDesk."
+          }
+        ],
         "paragraphs": [
-          "This fictional short version uses the same supplied facts. Use it as an illustration of selecting evidence, not wording to paste into an unrelated application.",
-          "I am applying for the Customer Support Specialist role at ClearDesk because it combines customer replies with help-article work. In my support work, I answered booking and refund questions by email and updated a help article after noticing a recurring question. I would welcome the chance to discuss how I could contribute to clearer customer guidance.",
-          "Follow the form’s actual character limit. Remove lower-priority detail first, keep the core example, and check that the shortened version still says something specific about your fit."
+          "Paste your draft and set the limit from the job application. If the form already names the role, cut the greeting, repeated job title and closing first.",
+          "Compare Alex’s two fictional examples below. Both keep the customer problem and what Alex did. The longer version adds context about the role and training new colleagues."
         ]
       },
       {

@@ -22,3 +22,35 @@ export const enhanceFilePickers = (root) => {
 };
 
 if (typeof document !== "undefined") enhanceFilePickers(document);
+
+// Match the browser's maxlength convention (UTF-16 code units). Never truncate.
+export const describeDraft = (text, limit) => {
+  const words = text.match(/\S+/gu)?.length ?? 0;
+  const counts = `${words} word${words === 1 ? "" : "s"} · ${text.length} character${text.length === 1 ? "" : "s"}`;
+  if (!Number.isSafeInteger(limit) || limit < 1) return counts + " · Enter a positive whole number for the limit.";
+  const remaining = limit - text.length;
+  return counts + " · " + (remaining < 0 ? `${-remaining} over the limit` : `${remaining} remaining`);
+};
+
+export const enhanceDraftCounter = (card) => {
+  const limit = card.querySelector("input");
+  const draft = card.querySelector("textarea");
+  const status = card.querySelector("[role=status]");
+  const update = () => {
+    const max = limit.valueAsNumber;
+    status.textContent = describeDraft(draft.value, max);
+    status.toggleAttribute("data-over", Number.isSafeInteger(max) && max > 0 && draft.value.length > max);
+  };
+  card.addEventListener("input", update);
+  card.querySelector("button").addEventListener("click", () => {
+    draft.value = "";
+    update();
+    draft.focus();
+  });
+  update();
+  card.hidden = false;
+};
+
+if (typeof document !== "undefined") {
+  for (const card of document.querySelectorAll("[data-draft-counter]")) enhanceDraftCounter(card);
+}

@@ -241,7 +241,7 @@ ${siteHeader}
         <aside class="cta" aria-label="Optional application tool">
           <p class="eyebrow">Optional tool</p>
           <h2>JobHunter for repeated applications</h2>
-          <p>JobHunter offers saved profiles, supported-field autofill and AI cover-letter drafts on iPhone. The steps above work without it. If you use it, review the filled fields and generated text, then submit the application yourself.</p>
+          <p>${escapeHtml(article.productNote ?? "JobHunter offers saved profiles, supported-field autofill and AI cover-letter drafts on iPhone. The steps above work without it. If you use it, review the filled fields and generated text, then submit the application yourself.")}</p>
           ${article.optionalTools?.length ? `<p>Optional browser tools:</p><ul>${article.optionalTools.map((tool) => `<li><a href="${safeHref(tool.href)}">${escapeHtml(tool.label)}</a> — ${escapeHtml(tool.description)}</li>`).join("")}</ul>` : ""}
           <a href="${APP_STORE_URL}">View JobHunter on the App Store</a>
         </aside>
@@ -336,7 +336,7 @@ const write = async (pathname, html) => {
 
 const sitemapUrls = [
   { loc: `${SITE_URL}/`, lastmod: PAGE_MODIFIED["/"] ?? SITE_MODIFIED },
-  { loc: `${SITE_URL}/tools/`, lastmod: SITE_MODIFIED },
+  { loc: `${SITE_URL}/tools/`, lastmod: PAGE_MODIFIED["/tools/"] ?? SITE_MODIFIED },
   { loc: `${SITE_URL}/tools/free-resume-maker/`, lastmod: SITE_MODIFIED },
   { loc: `${SITE_URL}/tools/free-cover-letter-generator/`, lastmod: SITE_MODIFIED },
   { loc: `${SITE_URL}/guides/`, lastmod: articles.reduce((latest, article) => article.dateModified > latest ? article.dateModified : latest, SITE_MODIFIED) },

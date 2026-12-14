@@ -146,9 +146,9 @@ const toolSchema = (name, description, pathname, faqs) => ({
 });
 
 const toolsIndex = () => `${renderHead({
-  title: "Free Job Search Tools | JobHunter",
+  title: "Free Resume Maker and Cover Letter Tools | JobHunter",
   description:
-    "Use free browser tools from JobHunter: a simple resume maker and a free cover letter generator for job applications.",
+    "Make a single-column resume PDF, draft a cover letter from a template or check your character limit. Free browser tools with no signup.",
   pathname: "/tools/",
   schema: {
     "@context": "https://schema.org",
@@ -163,7 +163,7 @@ ${header}
   <section class="hero">
     <p class="eyebrow">Free tools</p>
     <h1>Make a resume or cover letter in your browser</h1>
-    <p>Use these free tools for a quick first draft. For AI writing, more resume templates, job matching, and iPhone application autofill, download JobHunter.</p>
+    <p>Start with a resume or letter, then check the file and text limits on the employer’s form. No account or app needed.</p>
   </section>
   <section class="tool-grid" aria-label="Free JobHunter tools">
     <a class="tool-card" href="/tools/free-resume-maker/">
@@ -175,6 +175,16 @@ ${header}
       <span>Cover letter</span>
       <strong>Free Cover Letter Generator</strong>
       <p>Generate a practical cover letter from a template, then copy it into an application or document.</p>
+    </a>
+    <a class="tool-card" href="/guides/ai-cover-letter-generator-review-checklist/#cover-letter-character-counter">
+      <span>Application text box</span>
+      <strong>Cover Letter Character Counter</strong>
+      <p>Compare 250- and 500-character examples and see how much room you have left for your draft.</p>
+    </a>
+    <a class="tool-card" href="/#autofill-test">
+      <span>iPhone</span>
+      <strong>Safari AutoFill Practice Form</strong>
+      <p>Check the name, email and phone number your contact card fills before opening a real application.</p>
     </a>
   </section>
   <section class="app-cta">

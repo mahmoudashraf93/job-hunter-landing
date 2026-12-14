@@ -181,3 +181,11 @@ th { background: var(--soft); }
 @media (prefers-reduced-motion: no-preference) {
   .guide-card, .cta a { transition: background-color 140ms ease, border-color 140ms ease; }
 }
+
+.draft-example { border-left: 3px solid var(--teal); padding-left: 18px; margin-block: 24px; }
+.draft-example strong { font-size: 15px; color: #00626c; }
+.draft-counter input, .draft-counter textarea { display: block; width: 100%; font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); border: 1px solid #99abb6; border-radius: 6px; padding: 10px; margin: 6px 0 15px; resize: vertical; }
+.draft-counter input { max-width: 10em; }
+.draft-counter [role=status] { font-weight: 700; color: #00626c; }
+.draft-counter [role=status][data-over] { color: #a33525; }
+.draft-counter p:last-child { margin: 16px 0 0; color: var(--muted); font-size: 14px; }

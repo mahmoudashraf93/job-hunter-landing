@@ -84,7 +84,23 @@ export const renderSection = (section) => {
       </table></div>`;
   }
   let practice = "";
-  if (section.practice) {
+  if (section.practice === "draft-counter") {
+    const examples = section.examples.map(({limit, text}) => {
+      if (!Number.isInteger(limit) || text.length > limit) throw new Error("Invalid draft example");
+      return `<div class="draft-example">
+        <strong>For a ${limit}-character limit · ${text.length} characters</strong>
+        <p>${escapeHtml(text)}</p>
+      </div>`;
+    }).join("\n");
+    practice = `<div class="practice-card draft-counter" data-draft-counter hidden>
+        <label>Character limit<input type="number" min="1" step="1" value="500" inputmode="numeric"></label>
+        <label>Your draft<textarea rows="6" autocomplete="off" spellcheck="false" placeholder="Paste or write your cover letter here"></textarea></label>
+        <p role="status"></p>
+        <button type="button">Clear draft</button>
+        <p>Counts spaces and line breaks. Some forms count emoji or line breaks differently, so check the employer’s counter too. This page doesn’t save or send your draft.</p>
+      </div>
+      <div id="a-shorter-version-for-an-application-text-box">${examples}</div>`;
+  } else if (section.practice) {
     if (section.practice !== "file-picker") throw new Error("Unknown guide practice: " + section.practice);
     const id = escapeHtml("practice-" + (section.id ?? "file-picker"));
     practice = `<div class="practice-card" data-file-practice>

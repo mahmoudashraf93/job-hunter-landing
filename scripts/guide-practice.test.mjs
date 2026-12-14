@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
+import { describeDraft } from "./guide-practice.mjs";
 import test from "node:test";
 
 test("file practice uses metadata without reading or transmitting a document", async () => {
@@ -15,7 +16,7 @@ test("file practice uses metadata without reading or transmitting a document", a
   const clear = { hidden: true, addEventListener: (_, fn) => { events.clear = fn; } };
   const practice = { querySelector: (selector) => ({ "input[type=file]": input, "[data-file-status]": status, "[data-file-clear]": clear })[selector] };
   vm.runInNewContext(code, {
-    document: { querySelectorAll: () => [practice] },
+    document: { querySelectorAll: selector => selector === "[data-file-practice]" ? [practice] : [] },
     fetch: prohibited, XMLHttpRequest: prohibited, FileReader: prohibited,
     localStorage: { setItem: prohibited }, sessionStorage: { setItem: prohibited }
   });
@@ -30,4 +31,11 @@ test("file practice uses metadata without reading or transmitting a document", a
   input.files = [];
   events.change();
   assert.equal(status.textContent, "No file selected.");
+});
+
+test("character limits include whitespace and emoji, even when the draft exceeds the limit", () => {
+  assert.equal(describeDraft("a\n🙂 ", 5), "2 words · 5 characters · 0 remaining");
+  assert.equal(describeDraft("hi", 1), "1 word · 2 characters · 1 over the limit");
+  assert.match(describeDraft("", NaN), /0 words · 0 characters · Enter/);
+  assert.match(describeDraft("test", 4.5), /positive whole number/);
 });

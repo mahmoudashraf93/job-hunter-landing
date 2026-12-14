@@ -93,30 +93,7 @@ const patchCommon = (input) =>
 
 const patchHomepage = (input) => {
   let html = input;
-  html = html.replace(
-    /<title>.*?<\/title>/,
-    "<title>JobHunter | Autofill Job Applications, Resumes, and AI Cover Letters</title>"
-  );
-  html = html.replace(
-    /<meta name="description" content="[^"]*"\/>/,
-    '<meta name="description" content="JobHunter helps iPhone job seekers autofill applications, attach resumes, build reusable profile details, and draft AI cover letters faster."/>'
-  );
-  html = html.replace(
-    /<meta property="og:title" content="[^"]*"\/>/,
-    '<meta property="og:title" content="JobHunter | Autofill Job Applications Faster"/>'
-  );
-  html = html.replace(
-    /<meta property="og:description" content="[^"]*"\/>/,
-    '<meta property="og:description" content="Autofill job applications from your iPhone, attach resumes, and draft AI cover letters with JobHunter."/>'
-  );
-  html = html.replace(
-    /<meta name="twitter:title" content="[^"]*"\/>/,
-    '<meta name="twitter:title" content="JobHunter | Autofill Job Applications Faster"/>'
-  );
-  html = html.replace(
-    /<meta name="twitter:description" content="[^"]*"\/>/,
-    '<meta name="twitter:description" content="Autofill job applications from your iPhone, attach resumes, and draft AI cover letters with JobHunter."/>'
-  );
+  // Homepage metadata is authored in build-homepage.mjs.
   html = html.replace(
     /<script type="application\/ld\+json">.*?<\/script>/,
     `<script type="application/ld+json">${JSON.stringify(homepageSchema)}</script>`
@@ -255,11 +232,19 @@ const writeLegalPages = async () => {
   await writeFile(path.join(ROOT, "privacypolicy", "index.html"), legacyPrivacy);
 };
 
+// GitHub Pages serves this same directory under a subpath. Its root-relative
+// links and assets otherwise resolve outside the project. Keep the destination
+// fixed to the canonical URL authored in each page, even with a hostile query.
+const legacyRedirect = `<script>if(location.hostname==="${new URL(LEGACY_ORIGIN).hostname}")location.replace(document.querySelector('link[rel="canonical"]').href+location.search+location.hash)</script>`;
+
 for (const file of await walk(ROOT)) {
   const original = await readFile(file, "utf8");
   let patched = patchCommon(original);
   if (path.basename(file) === "index.html" && path.dirname(file) === ROOT) {
     patched = patchHomepage(patched);
+  }
+  if (path.basename(file) === "index.html" && !patched.includes(legacyRedirect)) {
+    patched = patched.replace(/<link rel="canonical" href="https:\/\/appjobhunter\.com\/[^"]*">/, `$&\n  ${legacyRedirect}`);
   }
   if (patched !== original) {
     await writeFile(file, patched);

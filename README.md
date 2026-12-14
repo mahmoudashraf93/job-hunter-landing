@@ -21,6 +21,12 @@ node --test scripts/*.test.mjs
 Production deploys from the `master` branch to
 [appjobhunter.com](https://appjobhunter.com/). GitHub Pages also serves the
 repository so legacy App Store links can redirect to the canonical site.
+The Worker owns the apex custom domain. The separate Cloudflare route
+`www.appjobhunter.com/*` points to the same Worker. Keep that route in place
+when deploying. Test HTTP and www requests with a query string after release,
+including a retired guide, and verify a single 301 to the HTTPS apex.
+GitHub Pages uses a host-specific browser redirect on the public landing
+page, guides and tools. The old privacy URL retains its immediate refresh.
 
 ## Guide design
 
@@ -43,11 +49,11 @@ match the site palette. The JobHunter logo and product screenshots are the
 existing project assets. `design-qa.md` records the selected reference and
 browser verification and is excluded from public assets.
 
-The 13 canonical guides are explicitly authored in `content/seo-plan.mjs`.
+The 10 canonical guides are explicitly authored in `content/seo-plan.mjs`.
 The older topic sources provide history and labels; their sections are replaced
 by the canonical plan rather than appended to it. The application workflow
 includes the former matched-jobs/tracking article, and the indexed cover-letter
-URL includes the former fast-drafting article. All 27 retired guide URLs redirect
+URL includes the former fast-drafting article. All 30 retired guide URLs redirect
 directly to a retained article, including aliases of the consolidated pages.
 
 ## SEO publishing standard
