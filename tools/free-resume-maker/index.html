@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Resume Maker | Classic Resume Template | JobHunter</title>
-  <meta name="description" content="Create a free classic resume in your browser, preview it instantly, and save the resume as a PDF.">
+  <meta name="description" content="Build and download a clean, single-column resume PDF in your browser. Free, with no account or app required.">
   <link rel="canonical" href="https://appjobhunter.com/tools/free-resume-maker/">
   <script>if(location.hostname==="mahmoudashraf93.github.io")location.replace(document.querySelector('link[rel="canonical"]').href+location.search+location.hash)</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Free Resume Maker | Classic Resume Template | JobHunter">
-  <meta property="og:description" content="Create a free classic resume in your browser, preview it instantly, and save the resume as a PDF.">
+  <meta property="og:description" content="Build and download a clean, single-column resume PDF in your browser. Free, with no account or app required.">
   <meta property="og:url" content="https://appjobhunter.com/tools/free-resume-maker/">
   <meta property="og:image" content="https://appjobhunter.com/images/app-icon.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Resume Maker | Classic Resume Template | JobHunter">
-  <meta name="twitter:description" content="Create a free classic resume in your browser, preview it instantly, and save the resume as a PDF.">
+  <meta name="twitter:description" content="Build and download a clean, single-column resume PDF in your browser. Free, with no account or app required.">
   <meta name="twitter:image" content="https://appjobhunter.com/images/app-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="/tools/tool.css?v=20261031">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Free Resume Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://appjobhunter.com/tools/free-resume-maker/","description":"Create a free classic resume in your browser and save it as a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JobHunter","url":"https://appjobhunter.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the free resume maker upload my resume data?","acceptedAnswer":{"@type":"Answer","text":"No. The form, preview, and PDF generation run in your browser. Your information leaves the page only if you later attach the exported file to an employer's application."}},{"@type":"Question","name":"Is the classic template ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"It uses a simple single-column structure and standard headings designed for readable exports, but you should still test the PDF in the employer's application parser."}},{"@type":"Question","name":"Can I create different resume versions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a separate PDF for each role family and use clear filenames so you can choose the right version from iPhone Safari."}}]}]}</script>
+  <link rel="stylesheet" href="/tools/tool.css?v=20261214-multi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Free Resume Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://appjobhunter.com/tools/free-resume-maker/","description":"Build and download a free single-column resume PDF in your browser without an account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JobHunter","url":"https://appjobhunter.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the free resume maker upload my resume data?","acceptedAnswer":{"@type":"Answer","text":"No. This tool builds the preview and PDF in your browser and does not upload the form contents. Save a copy before closing the page if you want to keep it."}},{"@type":"Question","name":"Is the classic template ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"It uses a simple single-column structure and standard headings designed for readable exports, but you should still test the PDF in the employer's application parser."}},{"@type":"Question","name":"Can I create different resume versions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a separate PDF for each role family and use clear filenames so you can choose the right version from iPhone Safari."}}]}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -38,56 +38,133 @@
   <section class="tool-hero">
     <p class="eyebrow">Free resume maker</p>
     <h1>Build a clean classic resume</h1>
-    <p>This browser tool uses JobHunter's free classic resume structure. The iPhone app includes more templates and guided resume tools.</p>
-    <a class="inline-cta" href="https://apps.apple.com/app/apple-store/id6645735955?pt=120006398&ct=lanlanding&mt=8">Download the app for more templates</a>
+    <p>Turn your notes or resume worksheet into a single-column PDF. No account, payment, or app download required. The form starts blank.</p>
+    <button type="button" id="toggle-resume-example" aria-controls="resume-preview" disabled>Show a fictional example</button>
   </section>
 
   <section class="workspace resume-workspace">
     <form class="tool-form" id="resume-form">
       <fieldset>
         <legend>Basics</legend>
-        <label>Full name <input name="name" autocomplete="name" value="Alex Johnson"></label>
-        <label>Professional title <input name="title" autocomplete="organization-title" value="Customer Success Specialist"></label>
-        <label>Email <input name="email" type="email" autocomplete="email" value="alex@example.com"></label>
-        <label>Phone <input name="phone" autocomplete="tel" value="(555) 010-2030"></label>
-        <label>Location <input name="location" autocomplete="address-level2" value="Austin, TX"></label>
-        <label>LinkedIn or portfolio <input name="link" autocomplete="url" value="linkedin.com/in/alexjohnson"></label>
+        <label>Full name <input name="name" dir="auto" autocomplete="name" required></label>
+        <label>Professional title <input name="title" dir="auto" autocomplete="organization-title"></label>
+        <label>Email <input name="email" dir="auto" type="email" autocomplete="email"></label>
+        <label>Phone <input name="phone" dir="auto" autocomplete="tel"></label>
+        <label>Location <input name="location" dir="auto" autocomplete="address-level2"></label>
+        <label>LinkedIn or portfolio <input name="link" dir="auto" autocomplete="url"></label>
       </fieldset>
 
       <fieldset>
         <legend>Profile</legend>
-        <label>Summary <textarea name="summary" rows="4">Customer success specialist with 4 years of experience helping SaaS customers onboard, adopt new workflows, and resolve account issues quickly.</textarea></label>
-        <label>Skills <input name="skills" autocomplete="off" value="Customer onboarding, CRM, Account management, Support operations, Documentation"></label>
+        <label>Summary <textarea name="summary" dir="auto" rows="4"></textarea></label>
+        <label>Skills <input name="skills" dir="auto" autocomplete="off"></label>
       </fieldset>
 
-      <fieldset>
-        <legend>Experience</legend>
-        <label>Role <input name="role" autocomplete="organization-title" value="Customer Success Specialist"></label>
-        <label>Company <input name="company" autocomplete="organization" value="Northwind Labs"></label>
-        <label>Location <input name="jobLocation" autocomplete="address-level2" value="Remote"></label>
+      <fieldset class="resume-section" data-resume-section="experience" data-entry-label="Job">
+        <legend>Work experience</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Job 1</legend>
+          <label>Role <input name="role" dir="auto" autocomplete="organization-title"></label>
+        <label>Company <input name="company" dir="auto" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" dir="auto" autocomplete="address-level2"></label>
         <div class="split">
-          <label>Start <input name="startDate" autocomplete="off" value="2022"></label>
-          <label>End <input name="endDate" autocomplete="off" value="Present"></label>
+          <label>Start <input name="startDate" dir="auto" autocomplete="off"></label>
+          <label>End <input name="endDate" dir="auto" autocomplete="off"></label>
         </div>
-        <label>Bullets <textarea name="bullets" rows="5">Onboarded 60+ customer accounts and improved time-to-first-value with clearer setup checklists.
-Built support macros and documentation that reduced repeated customer questions.
-Partnered with product and sales teams to surface adoption risks and expansion opportunities.</textarea></label>
+        <label>Achievements <textarea name="bullets" dir="auto" rows="3" placeholder="One bullet per line"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Job</legend>
+          <label>Role <input name="role" dir="auto" autocomplete="organization-title"></label>
+        <label>Company <input name="company" dir="auto" autocomplete="organization"></label>
+        <label>Location <input name="jobLocation" dir="auto" autocomplete="address-level2"></label>
+        <div class="split">
+          <label>Start <input name="startDate" dir="auto" autocomplete="off"></label>
+          <label>End <input name="endDate" dir="auto" autocomplete="off"></label>
+        </div>
+        <label>Achievements <textarea name="bullets" dir="auto" rows="3" placeholder="One bullet per line"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add work experience</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
       </fieldset>
-
-      <fieldset>
-        <legend>Education and project</legend>
-        <label>Degree <input name="degree" autocomplete="off" value="B.A. Business Administration"></label>
-        <label>School <input name="school" autocomplete="off" value="State University"></label>
-        <label>Education dates <input name="educationDates" autocomplete="off" value="2018 - 2022"></label>
-        <label>Project name <input name="projectName" autocomplete="off" value="Customer Help Center Refresh"></label>
-        <label>Project summary <textarea name="projectSummary" rows="3">Reorganized help center articles around the most common onboarding questions and support workflows.</textarea></label>
+      <fieldset class="resume-section" data-resume-section="education" data-entry-label="Education">
+        <legend>Education</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Education 1</legend>
+          <label>Degree <input name="degree" dir="auto" autocomplete="off"></label>
+        <label>School <input name="school" dir="auto" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" dir="auto" autocomplete="off"></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Education</legend>
+          <label>Degree <input name="degree" dir="auto" autocomplete="off"></label>
+        <label>School <input name="school" dir="auto" autocomplete="off"></label>
+        <label>Education dates <input name="educationDates" dir="auto" autocomplete="off"></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add education</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
       </fieldset>
+      <fieldset class="resume-section" data-resume-section="projects" data-entry-label="Project">
+        <legend>Projects</legend>
+        <div class="resume-entry-list"><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Project 1</legend>
+          <label>Project name <input name="projectName" dir="auto" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" dir="auto" rows="3"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></div>
+        <template><fieldset class="resume-entry" data-resume-entry>
+          <legend data-entry-title>Project</legend>
+          <label>Project name <input name="projectName" dir="auto" autocomplete="off"></label>
+        <label>Project summary <textarea name="projectSummary" dir="auto" rows="3"></textarea></label>
+          <div class="resume-entry-actions">
+            <button type="button" data-entry-action="up" disabled>Move up</button>
+            <button type="button" data-entry-action="down" disabled>Move down</button>
+            <button type="button" data-entry-action="remove" disabled>Remove</button>
+          </div>
+        </fieldset></template>
+        <div class="resume-entry-actions">
+          <button type="button" data-entry-action="add" disabled>Add project</button>
+          <button type="button" data-entry-action="undo" hidden>Undo remove</button>
+        </div>
+      </fieldset>
+      <p class="resume-preview-link"><a href="#resume-review">Review and export my resume</a></p>
+      <p id="resume-entry-status" class="tool-visually-hidden" role="status"></p>
     </form>
 
-    <aside class="preview-panel">
+    <aside class="preview-panel" id="resume-review" tabindex="-1" aria-label="Review and export resume">
       <div class="preview-actions">
-        <button type="button" id="download-resume-pdf">Download as PDF</button>
+        <button type="button" id="download-resume-pdf" aria-describedby="resume-export-status" disabled>Download as PDF</button>
+        <button type="button" id="open-resume-print" aria-describedby="resume-export-status" hidden>Open print layout</button>
       </div>
+      <p id="resume-export-status" role="status">Enter your name to enable PDF export.</p>
       <iframe id="resume-preview" title="Resume preview"></iframe>
     </aside>
   </section>
@@ -95,7 +172,8 @@ Partnered with product and sales teams to surface adoption risks and expansion o
   <section class="tool-content">
     <p class="eyebrow">Resume guide</p>
     <h2>Build a resume that works in online applications</h2>
-    <p>Begin with accurate source information. Use your real name, current contact details, consistent employment dates, and official education information. The example values in the form demonstrate the layout; replace every example before exporting. Keep a private master resume with all verified experience, then create shorter role-family versions from that source.</p>
+    <p>Use your notes to add the title, employer, dates, and one or two achievements for a role. Include education, a project, or volunteering if it shows relevant experience. Leave sections you don’t need blank. Review the preview and download a PDF when you’re happy with it. The fictional example is only a preview; it never fills in your form.</p>
+    <p>Add as many jobs, education entries, or projects as you need. Use Move up and Move down to set their order in the preview and PDF.</p>
     <p>The classic template uses standard sections and a single-column reading order. That makes the document easier to scan and reduces common applicant-tracking-system problems caused by floating text boxes, decorative charts, tables, and information stored only inside images. A simple format cannot guarantee how every employer's parser behaves, so test the exported PDF in a real application and compare each imported field with the document.</p>
     <h2>Write evidence-focused experience bullets</h2>
     <p>A useful bullet explains what you did, where or for whom you did it, and what changed. Replace vague phrases such as “responsible for customer service” with accurate scope and outcomes: “Onboarded 60 customer accounts and created setup checklists that reduced repeated questions,” for example. Use numbers only when you can explain where they came from.</p>
@@ -109,7 +187,7 @@ Partnered with product and sales teams to surface adoption risks and expansion o
 
   <section class="tool-content faq-content">
   <h2>Frequently asked questions</h2>
-  <details><summary>Does the free resume maker upload my resume data?</summary><p>No. The form, preview, and PDF generation run in your browser. Your information leaves the page only if you later attach the exported file to an employer's application.</p></details>
+  <details><summary>Does the free resume maker upload my resume data?</summary><p>No. This tool builds the preview and PDF in your browser and does not upload the form contents. Save a copy before closing the page if you want to keep it.</p></details>
   <details><summary>Is the classic template ATS-friendly?</summary><p>It uses a simple single-column structure and standard headings designed for readable exports, but you should still test the PDF in the employer's application parser.</p></details>
   <details><summary>Can I create different resume versions?</summary><p>Yes. Export a separate PDF for each role family and use clear filenames so you can choose the right version from iPhone Safari.</p></details>
 </section>
@@ -133,6 +211,6 @@ Partnered with product and sales teams to surface adoption risks and expansion o
     <a href="/terms/">Terms</a>
   </nav>
 </footer>
-<script src="/tools/free-resume-maker/tool.js"></script>
+<script src="/tools/free-resume-maker/tool.js?v=20261214-multi"></script>
 </body>
 </html>
