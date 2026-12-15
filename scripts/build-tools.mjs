@@ -197,6 +197,7 @@ ${header}
   </section>
 </main>
 ${footer}
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;
@@ -325,6 +326,7 @@ ${header}
 </main>
 ${footer}
 <script src="/tools/free-resume-maker/tool.js?v=20261214-multi"></script>
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;
@@ -421,6 +423,7 @@ ${header}
 </main>
 ${footer}
 <script src="/tools/free-cover-letter-generator/tool.js"></script>
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;

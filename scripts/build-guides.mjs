@@ -238,11 +238,11 @@ ${siteHeader}
     </section>
         ${article.sources?.length ? `<section class="sources" id="sources" tabindex="-1"><h2>Sources and further reading</h2>${renderLinks(article.sources)}</section>` : ""}
         ${article.editorialNote ? `<details class="editorial-note"><summary>How this guide was prepared</summary><p>${escapeHtml(article.editorialNote)}</p></details>` : ""}
-        <aside class="cta" aria-label="Optional application tool">
+        <aside class="cta"${article.setupSteps?.length ? ' id="jobhunter-safari"' : ""} aria-label="Optional application tool">
           <p class="eyebrow">Optional tool</p>
-          <h2>JobHunter for repeated applications</h2>
+          <h2>${article.setupSteps?.length ? "Set up JobHunter in Safari on iPhone" : "JobHunter for repeated applications"}</h2>
           <p>${escapeHtml(article.productNote ?? "JobHunter offers saved profiles, supported-field autofill and AI cover-letter drafts on iPhone. The steps above work without it. If you use it, review the filled fields and generated text, then submit the application yourself.")}</p>
-          ${article.optionalTools?.length ? `<p>Optional browser tools:</p><ul>${article.optionalTools.map((tool) => `<li><a href="${safeHref(tool.href)}">${escapeHtml(tool.label)}</a> — ${escapeHtml(tool.description)}</li>`).join("")}</ul>` : ""}
+          ${article.setupSteps?.length ? `<ol>${article.setupSteps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>` : ""}${article.optionalTools?.length ? `<p>Optional browser tools:</p><ul>${article.optionalTools.map((tool) => `<li><a href="${safeHref(tool.href)}">${escapeHtml(tool.label)}</a> — ${escapeHtml(tool.description)}</li>`).join("")}</ul>` : ""}
           <a href="${APP_STORE_URL}">View JobHunter on the App Store</a>
         </aside>
       </div>
@@ -259,6 +259,7 @@ ${siteHeader}
   </section>
 </main>
 ${siteFooter}
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;
@@ -319,6 +320,7 @@ ${siteHeader}
   </div>
 </main>
 ${siteFooter}
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;
