@@ -1,6 +1,6 @@
 // Canonical guide content. Legacy topic sources preserve redirect history only.
 export const SITE_MODIFIED = "2026-08-12";
-export const PAGE_MODIFIED = { "/": "2026-12-14", "/tools/": "2026-12-14" };
+export const PAGE_MODIFIED = { "/": "2026-12-15", "/tools/": "2026-12-14" };
 
 export const guidePlans = [
   {
@@ -11,7 +11,7 @@ export const guidePlans = [
     "description": "Set up Safari contact AutoFill on iPhone, separate supported contact fields from job-specific answers, and fix missing or incorrect suggestions.",
     "intro": "Start with Safari’s built-in contact AutoFill for supported name, email, phone and address fields. Check the result against your own details, then complete work history, written answers and document uploads separately. Filling fields does not submit the application.",
     "datePublished": "2026-05-28",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-15",
     "redirectFrom": [
       "save-reusable-job-application-answers",
       "fill-long-job-application-forms-faster",
@@ -197,7 +197,14 @@ export const guidePlans = [
     ],
     "summary": "Enable contact AutoFill, choose your own contact card, and review every filled field. Your resume, work history and employer-specific answers need separate attention.",
     "screenshot": null,
-    "productNote": "Safari fills contact details from your card. Attaching a resume is a separate step. On supported job sites, JobHunter’s Safari extension can fill fields from your saved profile and attach your resume. Check the filename and complete any unanswered questions before submitting. The steps above work without it.",
+    "productNote": "Safari’s contact card covers basic details. If you also want to reuse a resume, JobHunter’s Magic Fill can fill supported fields and attach documents. The steps above work without it. Basic saved-profile autofill and attachments are free.",
+    "setupSteps": [
+      "Save your profile in JobHunter and choose the resume for this role.",
+      "On iPhone, open Settings → Apps → Safari → Extensions. Select Job Hunter and turn it on.",
+      "Open the employer’s form in Safari. Choose Job Hunter from the page menu and allow access to the application site if prompted.",
+      "Tap Autofill. For example, if you selected Alex-Design.pdf, check the filename and wait for the upload to finish. Attach the file manually if the site doesn’t support automatic uploads.",
+      "Read every field, answer any remaining questions yourself and submit when you’re ready."
+    ],
     "eyebrow": "iPhone · Safari · Contact AutoFill",
     "editorialNote": "Prepared with AI-assisted drafting and editorial review. Linked technical and career guidance was checked on October 29, 2026. Fictional examples are identified in the text."
   },

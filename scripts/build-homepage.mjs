@@ -105,6 +105,7 @@ const html = `<!doctype html>
       <p>On iPhone, open this page in Safari, tap the first field and look for <strong>AutoFill Contact</strong> above the keyboard. Check which email and phone number Safari picked.</p>
       <p>Missing a suggestion? In Settings, open Apps → Safari → AutoFill. Turn on Use Contact Info and choose your card under My Info.</p>
       <a href="/guides/autofill-job-applications-iphone/">Troubleshoot Safari AutoFill on job applications</a>
+      <p>Need to attach a resume too? <a href="/guides/autofill-job-applications-iphone/#jobhunter-safari">Set up JobHunter in Safari</a>.</p>
     </div>
     <form method="dialog" aria-label="Contact AutoFill practice" aria-describedby="practice-note">
       <label>Full name<input type="text" id="full-name" autocomplete="name" placeholder="Alex Morgan"></label>
@@ -128,6 +129,7 @@ const html = `<!doctype html>
   <section class="final-cta"><div class="wrap"><p class="eyebrow">Your next step starts here</p><h2>Ready to find your next opportunity?</h2><p>Get JobHunter on your iPhone and put the application journey in your hands.</p><a class="button" href="${APP_STORE_URL}"><img src="/images/ui/apple.svg" alt=""> Get JobHunter on the App Store <img class="arrow" src="/images/home/arrow-right.svg" alt=""></a><p class="cta-note">Free to download · Optional in-app purchases</p></div></section>
 </main>
 <footer class="footer wrap"><div><a class="brand" href="/"><img src="/images/app-icon.png" width="36" height="36" alt=""><span>JobHunter</span></a><p>A better job search, in your pocket.</p></div><nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="${APP_STORE_URL}">App Store</a></nav><p>© 2026 JobHunter</p></footer>
+<script src="/acquisition.js" defer></script>
 </body>
 </html>
 `;

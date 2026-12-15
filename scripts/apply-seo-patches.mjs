@@ -165,13 +165,17 @@ const writeLegalPages = async () => {
     description:
       "Read the JobHunter privacy policy, including how saved profile details, resume information, purchases, and diagnostics are handled.",
     pathname: "/privacy/",
-    body: `<p class="eyebrow">Last updated May 28, 2026</p>
+    body: `<p class="eyebrow">Last updated December 15, 2026</p>
       <h1>Privacy Policy</h1>
       <p class="intro">JobHunter is designed to help you apply faster while keeping your application workflow under your control.</p>
       <section>
         <h2>Saved application information</h2>
         <p>Profile details, resume information, and reusable job application answers you save in JobHunter are used to help autofill applications and prepare application materials.</p>
         <p>Your saved profile and application details are intended for your use in the app and extension workflow. Review every application before submitting it to an employer.</p>
+      </section>
+      <section>
+        <h2>Website measurement</h2>
+        <p>We use Cloudflare’s aggregate request counts to measure App Store clicks and resource downloads by public page and broad referral category. This measurement uses no cookies or personal identifiers. We do not send form entries or the referring URL in these events. Cloudflare processes technical request data to deliver the site. App Store links can include a page code so Apple can report campaign results in aggregate.</p>
       </section>
       <section>
         <h2>Apple and purchase information</h2>
