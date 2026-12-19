@@ -63,7 +63,7 @@ const renderFaqs = (faqs) => `<section class="tool-content faq-content">
     .join("\n  ")}
 </section>`;
 
-const renderHead = ({ title, description, pathname, schema, styleVersion = "20261031" }) => {
+const renderHead = ({ title, description, pathname, schema, stylesheet, styleVersion = "20261031" }) => {
   const canonical = absoluteUrl(pathname);
   return `<!doctype html>
 <html lang="en">
@@ -85,7 +85,7 @@ const renderHead = ({ title, description, pathname, schema, styleVersion = "2026
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/tools/tool.css?v=${styleVersion}">
-  ${jsonLd(schema)}
+  ${stylesheet ? `<link rel="stylesheet" href="${stylesheet}">\n  ` : ""}${jsonLd(schema)}
 </head>`;
 };
 
@@ -145,6 +145,73 @@ const toolSchema = (name, description, pathname, faqs) => ({
   ]
 });
 
+const keywordFaqs = [
+  { question: "Does JobHunter upload my resume or the job description?",
+    answer: "The comparison runs in this browser. The tool sends neither field to a server. Leave out names and contact details, and clear the text before leaving a shared device." },
+  { question: "How does it choose keywords?",
+    answer: "By default it suggests up to 24 distinct words from the posting, starting with the most frequent and skipping common English words. Enter a comma-separated list to check only the phrases you care about. The checker ignores case and treats spaces and hyphens alike." },
+  { question: "Can this predict an ATS score?",
+    answer: "No. It compares wording. It can miss synonyms and count a mention even if the sentence says you lack that skill. It cannot test PDF parsing, employer filters or hiring decisions." }
+];
+
+const keywordTool = () => `${renderHead({
+  title: "Free Resume Keyword Checker vs Job Description | JobHunter",
+  description: "Compare your resume with a job description in your browser. Find matching words, check exact skill phrases and review gaps for free. No upload or signup.",
+  pathname: "/tools/resume-keyword-checker/",
+  stylesheet: "/tools/resume-keyword-checker/check.css",
+  schema: toolSchema("Free Resume Keyword Checker", "Compare resume wording with a job posting in the browser.", "/tools/resume-keyword-checker/", keywordFaqs)
+})}
+<body>
+${header}
+<main class="tool-shell keywords">
+  <section class="tool-hero">
+    <p class="eyebrow">Free tool · No signup</p>
+    <h1>Resume keyword checker</h1>
+    <p>Compare your resume with a job description. See which terms you already use and where a specific example could help.</p>
+  </section>
+  <section class="checker" aria-label="Compare wording">
+    <div class="actions">
+      <strong>Text stays in this browser</strong>
+      <button id="sample" type="button">Try a fictional example</button>
+    </div>
+    <div class="split">
+      <label>Job description<textarea autocomplete="off" spellcheck="false" rows="6" maxlength="30000" id="post" placeholder="Paste the responsibilities and requirements"></textarea></label>
+      <label>Your resume<textarea autocomplete="off" spellcheck="false" rows="6" maxlength="30000" id="resume" placeholder="Paste skills and experience without contact details"></textarea></label>
+    </div>
+    <label>Focus on specific phrases (optional)<input id="phrases" autocomplete="off" spellcheck="false" maxlength="500" placeholder="SQL, Excel dashboards, customer retention"></label>
+    <div class="actions">
+      <button id="check" type="button">Compare keywords</button>
+      <button id="clear" type="button">Clear text</button>
+    </div>
+    <noscript>Turn on JavaScript to compare text locally, or use the manual example below.</noscript>
+    <section id="results" hidden>
+      <h2 id="summary" tabindex="-1"></h2>
+      <p>This checks wording only. Review each term in context before editing.</p>
+      <div><strong>In both texts</strong><ul id="found"></ul></div>
+      <div><strong>In the posting only</strong><ul id="review"></ul></div>
+      <div><strong>Outside the posting · excluded from the count</strong><ul id="outside"></ul></div>
+    </section>
+  </section>
+  <section class="tool-content">
+    <h2>When should you add a missing phrase?</h2>
+    <p>In the fictional example, the job asks for “customer retention.” The resume mentions “repeat customers.” Those words might describe the same work. Check what the dashboard actually measured.</p>
+    <p>If it tracked returning customers each month, try “Built Excel dashboards to track monthly customer retention using SQL queries.” If you only counted orders, keep the original wording. Leave out “account managers” unless you worked with them.</p>
+    <p>Next, <a href="/guides/tailor-resume-to-job-description-iphone/">tailor one bullet to the role</a>, then <a href="/tools/free-resume-maker/">make a resume PDF</a> and <a href="/guides/ats-friendly-resume-checklist/">check the exported text</a>.</p>
+  </section>
+  ${renderFaqs(keywordFaqs)}
+  <section class="app-cta">
+    <div><p class="eyebrow">JobHunter for iPhone</p><h2>Ready to apply?</h2>
+    <p>Fill repeated fields in Safari and track your applications on iPhone.</p></div>
+    <a href="${APP_STORE_URL}">Get JobHunter</a>
+  </section>
+</main>
+${footer}
+<script src="/tools/resume-keyword-checker/tool.js" defer></script>
+<script src="/acquisition.js?v=20261219" defer></script>
+</body>
+</html>
+`;
+
 const toolsIndex = () => `${renderHead({
   title: "Free Resume Maker and Cover Letter Tools | JobHunter",
   description:
@@ -170,6 +237,11 @@ ${header}
       <span>Resume</span>
       <strong>Free Resume Maker</strong>
       <p>Create a clean classic resume with sections for summary, skills, experience, education, and projects, then save it as a PDF.</p>
+    </a>
+    <a class="tool-card" href="/tools/resume-keyword-checker/">
+      <span>Job description</span>
+      <strong>Resume Keyword Checker</strong>
+      <p>Compare the posting with your resume and review specific skill phrases. Both texts stay in your browser.</p>
     </a>
     <a class="tool-card" href="/tools/free-cover-letter-generator/">
       <span>Cover letter</span>
@@ -869,6 +941,7 @@ render();
 `;
 
 await write("/tools/", toolsIndex());
+await write("/tools/resume-keyword-checker/", keywordTool());
 await write("/tools/free-resume-maker/", resumeTool());
 await write("/tools/free-cover-letter-generator/", coverLetterTool());
 await writeFile(path.join(OUTPUT_DIR, "tools", "tool.css"), css);

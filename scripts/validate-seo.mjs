@@ -15,6 +15,7 @@ const SITE_URL = "https://appjobhunter.com";
 const FIXED_INDEXABLE_PATHS = [
   "/",
   "/tools/",
+  "/tools/resume-keyword-checker/",
   "/tools/free-resume-maker/",
   "/tools/free-cover-letter-generator/",
   "/guides/"
@@ -199,6 +200,7 @@ for (const plan of guidePlans) {
 }
 
 for (const pathname of [
+  "/tools/resume-keyword-checker/",
   "/tools/free-resume-maker/",
   "/tools/free-cover-letter-generator/"
 ]) {
@@ -267,6 +269,8 @@ const expectedAssets = [
   "images/apple-touch-icon.png",
   "favicon.ico",
   "tools/tool.css",
+  "tools/resume-keyword-checker/check.css",
+  "tools/resume-keyword-checker/tool.js",
   "tools/free-resume-maker/tool.js",
   "tools/free-cover-letter-generator/tool.js",
   "guides/guide.css",
@@ -285,6 +289,7 @@ for (const asset of expectedAssets) {
 
 for (const script of [
   "src/worker.js",
+  "tools/resume-keyword-checker/tool.js",
   "tools/free-resume-maker/tool.js",
   "tools/free-cover-letter-generator/tool.js"
 ]) {

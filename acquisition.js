@@ -4,6 +4,7 @@
   const appId = '6645735955';
   const campaigns = new Map(Object.entries({
     "/": "lanlanding",
+    "/tools/resume-keyword-checker": "seo-resume-keyword-checker",
     "/tools": "seo-tools",
     "/tools/free-resume-maker": "seo-free-resume-maker",
     "/tools/free-cover-letter-generator": "seo-free-cover-letter-generator",

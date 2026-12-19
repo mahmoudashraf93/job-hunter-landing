@@ -339,6 +339,7 @@ const write = async (pathname, html) => {
 const sitemapUrls = [
   { loc: `${SITE_URL}/`, lastmod: PAGE_MODIFIED["/"] ?? SITE_MODIFIED },
   { loc: `${SITE_URL}/tools/`, lastmod: PAGE_MODIFIED["/tools/"] ?? SITE_MODIFIED },
+  { loc: `${SITE_URL}/tools/resume-keyword-checker/`, lastmod: PAGE_MODIFIED["/tools/resume-keyword-checker/"] },
   { loc: `${SITE_URL}/tools/free-resume-maker/`, lastmod: SITE_MODIFIED },
   { loc: `${SITE_URL}/tools/free-cover-letter-generator/`, lastmod: SITE_MODIFIED },
   { loc: `${SITE_URL}/guides/`, lastmod: articles.reduce((latest, article) => article.dateModified > latest ? article.dateModified : latest, SITE_MODIFIED) },

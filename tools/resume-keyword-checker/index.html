@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Resume Keyword Checker vs Job Description | JobHunter</title>
+  <meta name="description" content="Compare your resume with a job description in your browser. Find matching words, check exact skill phrases and review gaps for free. No upload or signup.">
+  <link rel="canonical" href="https://appjobhunter.com/tools/resume-keyword-checker/">
+  <script>if(location.hostname==="mahmoudashraf93.github.io")location.replace(document.querySelector('link[rel="canonical"]').href+location.search+location.hash)</script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Resume Keyword Checker vs Job Description | JobHunter">
+  <meta property="og:description" content="Compare your resume with a job description in your browser. Find matching words, check exact skill phrases and review gaps for free. No upload or signup.">
+  <meta property="og:url" content="https://appjobhunter.com/tools/resume-keyword-checker/">
+  <meta property="og:image" content="https://appjobhunter.com/images/app-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Resume Keyword Checker vs Job Description | JobHunter">
+  <meta name="twitter:description" content="Compare your resume with a job description in your browser. Find matching words, check exact skill phrases and review gaps for free. No upload or signup.">
+  <meta name="twitter:image" content="https://appjobhunter.com/images/app-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool.css?v=20261031">
+  <link rel="stylesheet" href="/tools/resume-keyword-checker/check.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Free Resume Keyword Checker","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://appjobhunter.com/tools/resume-keyword-checker/","description":"Compare resume wording with a job posting in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JobHunter","url":"https://appjobhunter.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does JobHunter upload my resume or the job description?","acceptedAnswer":{"@type":"Answer","text":"The comparison runs in this browser. The tool sends neither field to a server. Leave out names and contact details, and clear the text before leaving a shared device."}},{"@type":"Question","name":"How does it choose keywords?","acceptedAnswer":{"@type":"Answer","text":"By default it suggests up to 24 distinct words from the posting, starting with the most frequent and skipping common English words. Enter a comma-separated list to check only the phrases you care about. The checker ignores case and treats spaces and hyphens alike."}},{"@type":"Question","name":"Can this predict an ATS score?","acceptedAnswer":{"@type":"Answer","text":"No. It compares wording. It can miss synonyms and count a mention even if the sentence says you lack that skill. It cannot test PDF parsing, employer filters or hiring decisions."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="JobHunter home">
+    <img src="/images/app-icon.png" alt="" width="40" height="40">
+    <span>JobHunter</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="/tools/">Tools</a>
+    <a href="/guides/">Guides</a>
+    <a href="/privacy/">Privacy</a>
+    <a class="download-link" href="https://apps.apple.com/app/apple-store/id6645735955?pt=120006398&ct=lanlanding&mt=8">Download</a>
+  </nav>
+</header>
+<main class="tool-shell keywords">
+  <section class="tool-hero">
+    <p class="eyebrow">Free tool · No signup</p>
+    <h1>Resume keyword checker</h1>
+    <p>Compare your resume with a job description. See which terms you already use and where a specific example could help.</p>
+  </section>
+  <section class="checker" aria-label="Compare wording">
+    <div class="actions">
+      <strong>Text stays in this browser</strong>
+      <button id="sample" type="button">Try a fictional example</button>
+    </div>
+    <div class="split">
+      <label>Job description<textarea autocomplete="off" spellcheck="false" rows="6" maxlength="30000" id="post" placeholder="Paste the responsibilities and requirements"></textarea></label>
+      <label>Your resume<textarea autocomplete="off" spellcheck="false" rows="6" maxlength="30000" id="resume" placeholder="Paste skills and experience without contact details"></textarea></label>
+    </div>
+    <label>Focus on specific phrases (optional)<input id="phrases" autocomplete="off" spellcheck="false" maxlength="500" placeholder="SQL, Excel dashboards, customer retention"></label>
+    <div class="actions">
+      <button id="check" type="button">Compare keywords</button>
+      <button id="clear" type="button">Clear text</button>
+    </div>
+    <noscript>Turn on JavaScript to compare text locally, or use the manual example below.</noscript>
+    <section id="results" hidden>
+      <h2 id="summary" tabindex="-1"></h2>
+      <p>This checks wording only. Review each term in context before editing.</p>
+      <div><strong>In both texts</strong><ul id="found"></ul></div>
+      <div><strong>In the posting only</strong><ul id="review"></ul></div>
+      <div><strong>Outside the posting · excluded from the count</strong><ul id="outside"></ul></div>
+    </section>
+  </section>
+  <section class="tool-content">
+    <h2>When should you add a missing phrase?</h2>
+    <p>In the fictional example, the job asks for “customer retention.” The resume mentions “repeat customers.” Those words might describe the same work. Check what the dashboard actually measured.</p>
+    <p>If it tracked returning customers each month, try “Built Excel dashboards to track monthly customer retention using SQL queries.” If you only counted orders, keep the original wording. Leave out “account managers” unless you worked with them.</p>
+    <p>Next, <a href="/guides/tailor-resume-to-job-description-iphone/">tailor one bullet to the role</a>, then <a href="/tools/free-resume-maker/">make a resume PDF</a> and <a href="/guides/ats-friendly-resume-checklist/">check the exported text</a>.</p>
+  </section>
+  <section class="tool-content faq-content">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Does JobHunter upload my resume or the job description?</summary><p>The comparison runs in this browser. The tool sends neither field to a server. Leave out names and contact details, and clear the text before leaving a shared device.</p></details>
+  <details><summary>How does it choose keywords?</summary><p>By default it suggests up to 24 distinct words from the posting, starting with the most frequent and skipping common English words. Enter a comma-separated list to check only the phrases you care about. The checker ignores case and treats spaces and hyphens alike.</p></details>
+  <details><summary>Can this predict an ATS score?</summary><p>No. It compares wording. It can miss synonyms and count a mention even if the sentence says you lack that skill. It cannot test PDF parsing, employer filters or hiring decisions.</p></details>
+</section>
+  <section class="app-cta">
+    <div><p class="eyebrow">JobHunter for iPhone</p><h2>Ready to apply?</h2>
+    <p>Fill repeated fields in Safari and track your applications on iPhone.</p></div>
+    <a href="https://apps.apple.com/app/apple-store/id6645735955?pt=120006398&ct=lanlanding&mt=8">Get JobHunter</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>JobHunter helps iPhone job seekers find matched jobs, autofill applications, attach resumes, and draft AI cover letters faster.</p>
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/tools/">Tools</a>
+    <a href="/guides/">Guides</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </nav>
+</footer>
+<script src="/tools/resume-keyword-checker/tool.js" defer></script>
+<script src="/acquisition.js?v=20261219" defer></script>
+</body>
+</html>
