@@ -1,6 +1,6 @@
 // Canonical guide content. Legacy topic sources preserve redirect history only.
 export const SITE_MODIFIED = "2026-08-12";
-export const PAGE_MODIFIED = { "/": "2026-12-15", "/tools/": "2026-12-14" };
+export const PAGE_MODIFIED = { "/": "2026-12-15", "/tools/": "2026-12-19", "/tools/resume-keyword-checker/": "2026-12-19" };
 
 export const guidePlans = [
   {
