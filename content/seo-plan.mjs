@@ -534,7 +534,7 @@ export const guidePlans = [
     "description": "Set up a useful search, review job fit, prepare documents, complete the form and track the exact application you sent from your iPhone.",
     "intro": "Use Safari, Files and a simple note or spreadsheet to move from a promising job to a checked application. Start by deciding whether the role fits. Then prepare the documents, complete the employer’s form and keep a record of the result. A complex application may need another device or a longer session.",
     "datePublished": "2026-05-28",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-21",
     "redirectFrom": [
       "apply-to-matched-jobs-iphone",
       "track-matched-jobs-after-applying",
@@ -679,7 +679,9 @@ export const guidePlans = [
         "paragraphs": [
           "Create one row per role. Mark a draft as a draft; change it to submitted only when you have the evidence. Keep the actual document or version identifier, not merely the latest file in your resume folder.",
           "If you receive a reply, reopen this record before responding. If you follow up, use the employer’s stated timeline and contact method. No reply does not prove that the form failed or that a particular document format caused rejection.",
-          "A fictional draft record could read: “ClearDesk — Customer Support Specialist — CS-101 — Alex-Morgan-Support-v3.pdf — draft — waiting to resolve the location question.” It stays a draft until submission is confirmed. In a real record, add the official URL and preserve the exact file sent."
+          "A fictional draft record could read: “ClearDesk — Customer Support Specialist — CS-101 — Alex-Morgan-Support-v3.pdf — draft — waiting to resolve the location question.” It stays a draft until submission is confirmed. In a real record, add the official URL and preserve the exact file sent.",
+          "On iPhone, put the company, role and job reference together on the first line of a note. If the page goes blank after you tap Submit, write “Confirmation unclear” and set a reminder to check the employer’s portal. Leave the status open until you can verify it.",
+          "For example, suppose Cedar Maps advertises Support Specialist CM-184 on two sites. Search the note for CM-184 and check the employer’s listing before starting a second form. A second role, CM-219, gets its own entry even if the title matches. Both examples are fictional."
         ],
         "table": {
           "caption": "A useful application record",
